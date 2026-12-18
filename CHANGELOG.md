@@ -5,6 +5,10 @@ All notable changes to this deployment stack are documented here. See
 
 ## [Unreleased]
 
+### Changed
+- `docker-compose.monitoring.yml`: Prometheus 3.17.0 and Grafana 12.4.17
+  (security and bug-fix releases).
+
 ### Added
 - `Makefile`: `deploy` target — the one command for the whole deploy
   operation (backup, pull `IMAGE_TAG`, recreate, wait for healthy), so the
