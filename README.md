@@ -188,8 +188,16 @@ just gets a `403` and every panel stays empty.
 Grafana comes up at `:3001` (`admin` / `GRAFANA_ADMIN_PASSWORD`) with the
 **Veira Seal — Overview** dashboard already provisioned — no manual
 datasource or import step. It covers vault seal state, user/project counts,
-licence info, and HTTP request/auth-failure/rate-limit rates. Prometheus
-itself is exposed at `:9090` for ad-hoc queries.
+licence info, HTTP request/auth-failure/rate-limit rates and, when
+scheduled backups are on (`VEIRA_BACKUP_DIR`), whether the latest backup,
+its restore check and its mirror copy succeeded. Prometheus itself is
+exposed at `:9090` for ad-hoc queries.
+
+`monitoring/alerts.yml` adds alert rules: the vault sealed for 5 minutes,
+a failed scheduled backup, a backup that fails its restore check, a failed
+mirror copy, and no successful backup for two backup intervals. They show
+at `:9090/alerts`. To have them e-mailed or sent to chat, add an
+Alertmanager (or set up Grafana alerting) — the stack doesn't include one.
 
 Unlike a typical scraped app, no token or credential file is needed:
 `/metrics` is gated by the licence check alone, so the plain

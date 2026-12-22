@@ -1,0 +1,45 @@
+# Alert rules for Veira Seal. They show under Status → Alerts in Prometheus
+# (:9090/alerts) and in Grafana; point Prometheus at an Alertmanager to have
+# them e-mailed or sent to chat. The backup rules only ever fire when the
+# server runs scheduled backups (VEIRA_BACKUP_DIR set): without it the
+# veira_backup_* series don't exist.
+groups:
+  - name: veira
+    rules:
+      - alert: VeiraSealed
+        expr: veira_sealed == 1
+        for: 5m
+        labels: {severity: critical}
+        annotations:
+          summary: Veira Seal is sealed
+          description: The vault has been sealed for 5 minutes, so secrets can't be read until it is unsealed.
+
+      - alert: VeiraBackupFailed
+        expr: veira_backup_last_ok == 0
+        labels: {severity: critical}
+        annotations:
+          summary: The latest scheduled Veira Seal backup failed
+          description: See the server log ("scheduled backup failed") and the audit log (backup.backup).
+
+      - alert: VeiraBackupRestoreDrillFailed
+        expr: veira_backup_restore_drill_last_ok == 0
+        labels: {severity: critical}
+        annotations:
+          summary: The latest Veira Seal backup did not pass its restore check
+          description: The backup file was written but could not be decrypted and opened as a healthy database. Check the server log ("scheduled backup restore drill failed") and take a new backup before relying on this one.
+
+      - alert: VeiraBackupMirrorFailed
+        expr: veira_backup_mirror_last_ok == 0
+        labels: {severity: warning}
+        annotations:
+          summary: The latest Veira Seal backup was not copied to the mirror
+          description: The local backup is fine, but the off-host copy failed. See the server log ("scheduled backup mirror failed").
+
+      - alert: VeiraBackupOverdue
+        # The last success is older than two backup intervals. A server that
+        # has never had a successful backup is covered by VeiraBackupFailed.
+        expr: veira_backup_last_success_timestamp_seconds > 0 and time() - veira_backup_last_success_timestamp_seconds > 2 * veira_backup_interval_seconds
+        labels: {severity: warning}
+        annotations:
+          summary: No successful Veira Seal backup recently
+          description: Scheduled backups are configured, but none has succeeded for more than two backup intervals.

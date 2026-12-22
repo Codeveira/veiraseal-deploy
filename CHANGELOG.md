@@ -5,6 +5,12 @@ All notable changes to this deployment stack are documented here. See
 
 ## [Unreleased]
 
+### Added
+- Monitoring: alert rules in `monitoring/alerts.yml` (vault sealed, failed
+  scheduled backup, backup that fails its restore check, failed mirror copy,
+  backup overdue) and three backup panels on the Grafana dashboard. Needs
+  Veira Seal v0.1.52 or later for the backup series.
+
 ### Changed
 - `docker-compose.monitoring.yml`: Prometheus 3.17.0 and Grafana 12.4.17
   (security and bug-fix releases).

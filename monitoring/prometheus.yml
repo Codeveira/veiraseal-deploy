@@ -2,6 +2,9 @@ global:
   scrape_interval: 30s
   evaluation_interval: 30s
 
+rule_files:
+  - /etc/prometheus/alerts.yml
+
 scrape_configs:
   # No Bearer token needed here: /metrics is gated by licence tier
   # (Extended+), not by an auth token, so a plain scrape config works.
