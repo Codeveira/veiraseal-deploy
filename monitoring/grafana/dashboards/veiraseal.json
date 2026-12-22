@@ -671,6 +671,64 @@
         "graphMode": "none",
         "textMode": "auto"
       }
+    },
+    {
+      "id": 14,
+      "type": "stat",
+      "title": "Licence expires in",
+      "gridPos": {
+        "h": 4,
+        "w": 8,
+        "x": 0,
+        "y": 29
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "veiraseal-prometheus"
+      },
+      "targets": [
+        {
+          "expr": "veira_license_expiry_seconds",
+          "refId": "A",
+          "instant": true
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s",
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "red",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 0
+              },
+              {
+                "color": "green",
+                "value": 2592000
+              }
+            ]
+          },
+          "noValue": "no expiry"
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "graphMode": "none",
+        "textMode": "auto"
+      }
     }
   ]
 }
