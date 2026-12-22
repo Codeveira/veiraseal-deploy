@@ -6,6 +6,23 @@
 groups:
   - name: veira
     rules:
+      - alert: VeiraDown
+        expr: up{job="veira"} == 0
+        for: 5m
+        labels: {severity: critical}
+        annotations:
+          summary: Prometheus can't scrape Veira Seal
+          description: The server hasn't answered /metrics for 5 minutes (down, unreachable, or its licence no longer includes metrics).
+
+      - alert: VeiraAuthFailures
+        # Requests with a missing, invalid or expired token: a burst is a
+        # misconfigured client after a token rotation, or someone guessing.
+        expr: increase(veira_auth_failures_total[15m]) > 100
+        labels: {severity: warning}
+        annotations:
+          summary: Many rejected tokens at Veira Seal
+          description: "{{ $value | humanize }} requests were rejected for a bad token in 15 minutes. Check the audit log for where they come from."
+
       - alert: VeiraSealed
         expr: veira_sealed == 1
         for: 5m
