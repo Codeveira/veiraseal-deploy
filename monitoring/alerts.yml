@@ -43,3 +43,10 @@ groups:
         annotations:
           summary: No successful Veira Seal backup recently
           description: Scheduled backups are configured, but none has succeeded for more than two backup intervals.
+
+      - alert: VeiraLicenseExpiresSoon
+        expr: veira_license_expiry_seconds < 30 * 86400
+        labels: {severity: warning}
+        annotations:
+          summary: The Veira Seal licence expires within 30 days
+          description: Renew it (Settings, or PUT /v1/license) before it runs out; an expired licence drops the server to the free tier.
