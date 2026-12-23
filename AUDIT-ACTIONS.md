@@ -107,6 +107,9 @@ JSON or CSV, and the same entries go to a SIEM when one is set up
 | `user.logout` | A session signed out |
 | `user.logout_everywhere` | Someone signed out all their sessions |
 | `user.logout_by_admin` | An admin signed someone out of every session |
+| `user.password.change` | Someone changed their own password, with the current one; `denied` when that was wrong |
+| `user.password.set_by_admin` | An admin set someone else's password, signing them out everywhere |
+| `user.password.reset_offline` | A password set on the server with the recovery key (`veira server reset-password`, actor `cli`), signing the account out everywhere |
 | `user.logout.veirahub` | VeiraHub ended someone's sessions (back-channel logout) |
 | `user.session_ended` | One of someone's sessions ended from the sessions list |
 | `user.lock` | An admin locked an account |
