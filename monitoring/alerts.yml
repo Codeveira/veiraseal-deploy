@@ -23,6 +23,15 @@ groups:
           summary: Many rejected tokens at Veira Seal
           description: "{{ $value | humanize }} requests were rejected for a bad token in 15 minutes. Check the audit log for where they come from."
 
+      - alert: VeiraWebhookDeliveriesFailing
+        # Failed after its retries, or dropped from a full queue: someone
+        # waiting on account.security or breakglass.used didn't hear of it.
+        expr: increase(veira_webhook_deliveries_total{result=~"failed|dropped"}[1h]) > 0
+        labels: {severity: warning}
+        annotations:
+          summary: Veira Seal webhooks aren't being delivered
+          description: "{{ $value | humanize }} deliveries failed or were dropped in the last hour. Each webhook's last error is on its page (and in `veira webhook list`)."
+
       - alert: VeiraSealed
         expr: veira_sealed == 1
         for: 5m
