@@ -103,6 +103,13 @@
         {
           "expr": "veira_users_total",
           "refId": "A",
+          "legendFormat": "users",
+          "instant": true
+        },
+        {
+          "expr": "veira_users_without_totp",
+          "refId": "B",
+          "legendFormat": "without an authenticator app",
           "instant": true
         }
       ],
