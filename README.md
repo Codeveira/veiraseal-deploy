@@ -130,6 +130,10 @@ things that can unseal the vault. Keep at least one of them somewhere that
 isn't this server (a password manager, an offline drive) — a disk failure
 that takes `./data` with it also takes the key file.
 
+The recovery key is also the way back in if the only admin forgets their
+password: `make reset-password ACCOUNT=admin` asks for it and a new
+password, sets it, and ends that account's logins.
+
 ## Updating
 
 ```sh

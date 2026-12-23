@@ -1,6 +1,7 @@
+SHELL := /bin/bash
 .DEFAULT_GOAL := help
 
-.PHONY: help check init up down restart logs ps build-image backup deploy upgrade clean monitoring-up monitoring-down
+.PHONY: help check init reset-password up down restart logs ps build-image backup deploy upgrade clean monitoring-up monitoring-down
 
 help: ## Show this help
 	@grep -E '^[a-zA-Z_-]+:.*## ' $(MAKEFILE_LIST) | sort | awk 'BEGIN{FS=":.*## "}{printf "  %-14s %s\n", $$1, $$2}'
@@ -12,6 +13,11 @@ init: ## Create the vault (run once; prints the recovery key — save it offline
 	mkdir -p data backup
 	chmod 777 data # image runs as a fixed distroless nonroot UID (65532)
 	docker compose run --rm veira-init
+
+reset-password: ## Forgotten admin password: make reset-password ACCOUNT=admin (asks for the recovery key and a new password)
+	@test -n "$(ACCOUNT)" || { echo "usage: make reset-password ACCOUNT=admin"; exit 2; }
+	@read -s -p "Recovery key: " rk; echo; read -s -p "New password (12+ characters): " pw; echo; \
+	printf '%s\n%s\n' "$$rk" "$$pw" | docker compose run --rm -T --entrypoint /veira veira server reset-password -db /data/veira.db -user "$(ACCOUNT)"
 
 up: ## Start (or restart) the veira service in the background
 	docker compose up -d veira
