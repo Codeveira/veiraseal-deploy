@@ -3,9 +3,9 @@
 # service must be stopped (make restore does that). The current database,
 # with its -wal/-shm files, is moved to data/pre-restore-<time>/ rather
 # than deleted, and a stale -wal is never left next to the restored file
-# (SQLite would replay it into the wrong database). The copy runs as the
-# image's nonroot UID (65532), which owns the vault's files and the
-# backups it wrote.
+# (SQLite would replay it into the wrong database). The restored file is
+# given to the image's nonroot UID (65532), mode 0600, whoever owned the
+# snapshot.
 #
 # Usage: ./restore.sh backup/veira-<timestamp>.db
 set -euo pipefail
@@ -28,7 +28,7 @@ flock -n 9 || {
 }
 
 stamp="$(date -u +%Y%m%dT%H%M%SZ)"
-docker run --rm --user 65532:65532 --network none \
+docker run --rm --network none \
     -v "$PWD/data":/data -v "$(realpath "$file")":/restore.db:ro \
     busybox:1.37 sh -euc "
         keep=/data/pre-restore-$stamp
@@ -37,6 +37,8 @@ docker run --rm --user 65532:65532 --network none \
             if [ -e /data/\$f ]; then mv /data/\$f \$keep/; fi
         done
         cp /restore.db /data/veira.db.restoring
+        chown 65532:65532 /data/veira.db.restoring \$keep
+        chmod 600 /data/veira.db.restoring
         mv /data/veira.db.restoring /data/veira.db
     "
 echo "restored $file; the database it replaced is in data/pre-restore-$stamp/"

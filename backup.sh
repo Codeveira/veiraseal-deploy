@@ -29,6 +29,10 @@ mkdir -p backup
 # bind mount as the container's /data, and move it from the host side.
 docker compose exec -T veira /veira server backup -db /data/veira.db -out "/data/backup-${stamp}.db"
 mv "data/backup-${stamp}.db" "backup/veira-${stamp}.db"
+# The vault wrote it as its own UID (65532), mode 0600: hand it to whoever
+# runs this, so it can be copied off the box without root. Still 0600.
+docker run --rm --network none -v "$PWD/backup":/backup busybox:1.37 \
+    chown "$(id -u):$(id -g)" "/backup/veira-${stamp}.db"
 
 echo "backup: backup/veira-${stamp}.db"
 
