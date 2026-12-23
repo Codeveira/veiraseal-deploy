@@ -166,14 +166,18 @@ stack itself (Compose file, scripts, Makefile) across versions.
 ## Backup & restore
 
 ```sh
-make backup                 # snapshot -> ./backup/veira-<timestamp>.db
+make backup                                  # snapshot -> ./backup/veira-<timestamp>.db
+make restore FILE=backup/veira-<timestamp>.db  # put one back
 ```
 
-To restore: stop the stack, replace `./data/veira.db` with a snapshot from
-`./backup/`, then `make up` with the original `./data/veira.key` (or the
-recovery key, via `veira server backup`'s companion `UnsealWithRecovery`
-path documented in the main README) still in place. Backups are encrypted
-ciphertext-only — a stolen backup file is useless without the key.
+`make restore` asks you to type `restore`, stops the vault, moves the
+current database (with its `-wal`/`-shm` files, so a stale write-ahead log
+is never replayed into the restored one) to `data/pre-restore-<time>/`,
+copies the snapshot in as the image's own user and starts the vault again.
+It needs the original `./data/veira.key` (or the recovery key, via
+`veira server backup`'s companion `UnsealWithRecovery` path documented in
+the main README) still in place. Backups are encrypted ciphertext-only — a
+stolen backup file is useless without the key.
 
 ## Monitoring (optional)
 

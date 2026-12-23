@@ -1,7 +1,7 @@
 SHELL := /bin/bash
 .DEFAULT_GOAL := help
 
-.PHONY: help check init reset-password up down restart logs ps build-image backup deploy upgrade clean monitoring-up monitoring-down
+.PHONY: help check init reset-password up down restart logs ps build-image backup restore deploy upgrade clean monitoring-up monitoring-down
 
 help: ## Show this help
 	@grep -E '^[a-zA-Z_-]+:.*## ' $(MAKEFILE_LIST) | sort | awk 'BEGIN{FS=":.*## "}{printf "  %-14s %s\n", $$1, $$2}'
@@ -18,6 +18,13 @@ reset-password: ## Forgotten admin password: make reset-password ACCOUNT=admin (
 	@test -n "$(ACCOUNT)" || { echo "usage: make reset-password ACCOUNT=admin"; exit 2; }
 	@read -s -p "Recovery key: " rk; echo; read -s -p "New password (12+ characters): " pw; echo; \
 	printf '%s\n%s\n' "$$rk" "$$pw" | docker compose run --rm -T --entrypoint /veira veira server reset-password -db /data/veira.db -user "$(ACCOUNT)"
+
+restore: ## Put a backup back: make restore FILE=backup/veira-<timestamp>.db (asks first; keeps the replaced one in data/)
+	@test -f "$(FILE)" || { echo "usage: make restore FILE=backup/veira-<timestamp>.db"; exit 2; }
+	@read -r -p "This replaces the vault's database with $(FILE); the current one is kept in data/pre-restore-<time>/. Type restore to go on: " answer; [ "$$answer" = restore ] || { echo "Not restored."; exit 1; }
+	docker compose stop veira
+	./restore.sh "$(FILE)"
+	docker compose up -d veira
 
 up: ## Start (or restart) the veira service in the background
 	docker compose up -d veira
