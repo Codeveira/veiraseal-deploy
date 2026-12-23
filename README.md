@@ -170,7 +170,8 @@ make backup                                  # snapshot -> ./backup/veira-<times
 make restore FILE=backup/veira-<timestamp>.db  # put one back
 ```
 
-`make restore` asks you to type `restore`, stops the vault, moves the
+Each snapshot belongs to whoever ran `make backup` (mode 0600), so it can be
+copied off the box without root. `make restore` asks you to type `restore`, stops the vault, moves the
 current database (with its `-wal`/`-shm` files, so a stale write-ahead log
 is never replayed into the restored one) to `data/pre-restore-<time>/`,
 copies the snapshot in as the image's own user and starts the vault again.
