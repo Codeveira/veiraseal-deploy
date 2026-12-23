@@ -213,6 +213,8 @@ Unlike a typical scraped app, no token or credential file is needed:
   in front of this container is the sole path to it — otherwise a client
   can spoof its own IP in the audit log and dodge the rate limiter via
   `X-Forwarded-For`.
+- Every audit log action, with when it's recorded, is in
+  [AUDIT-ACTIONS.md](AUDIT-ACTIONS.md), for SIEM rules and reviews.
 - The container ships as a distroless, non-root, shell-less image on
   purpose; everything above works through Compose/env vars, never through
   `docker exec sh` into the container.
