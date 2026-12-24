@@ -7,6 +7,8 @@ All notable changes to this deployment stack are documented here. See
 
 ### Added
 
+- The `properties` format writes a character past the BMP (an emoji, some CJK) as a UTF-16 surrogate pair: it wrote `\u1f511`, which Java reads as four digits and a stray `1`. Checked with `java.util.Properties.load` (JDK 21).
+
 - The `systemd` format works with `EnvironmentFile=`. It wrote every value as `$'...'`, which systemd doesn't parse (that's bash), so a service got `$'value'` with the dollar and quotes in every variable. It now uses single quotes, and double quotes with `\" \\ \` \$` escapes for a value with a `'`; checked against systemd 257 with line breaks, tabs, carriage returns, quotes and `$`.
 
 - The `env` format reads back right in the common dotenv parsers. It double-quoted with backslash escapes, which Node's `dotenv` keeps as they are (`say \"hi\"`, `\$`, `\t` arrived with the backslashes), Ruby's `dotenv` 3 keeps `\n` literal in (a multi-line value or a key in PEM became one line), and godotenv cut at an escaped quote. A value now goes in single quotes, read literally by python-dotenv, Node's and Ruby's dotenv, godotenv, Docker Compose and a POSIX shell (checked against each); only one with a `'` (or a carriage return) is double-quoted. `veira import` now also reads quoted values that run over several lines, as those tools write them.
