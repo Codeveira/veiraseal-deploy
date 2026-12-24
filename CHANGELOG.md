@@ -7,6 +7,8 @@ All notable changes to this deployment stack are documented here. See
 
 ### Added
 
+- CI runs the tests that need real services against Postgres, MySQL and OpenLDAP; before, they were skipped. This includes a new test of two replicas on one Postgres database.
+
 - Helm chart 0.1.2: `database.existingSecret` (a Postgres DSN from a Secret), and `replicaCount > 1` with Postgres plus the key from a Secret; the chart refuses other combinations. Fixed: with `sealer.existingSecret`, the key file was mounted 0644 at a path where veira refuses a key readable by others, so the vault started sealed. It is now mounted under `/run/secrets/sealer`. Checked on k3s with two replicas on Postgres: both unseal, one runs the background jobs, and a token and data from one replica work on the other.
 
 - Postgres: replicas starting at once no longer race through the same migrations, where one failed on `schema_migrations`. Migrations now run under an advisory lock.
