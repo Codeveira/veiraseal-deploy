@@ -7,6 +7,8 @@ All notable changes to this deployment stack are documented here. See
 
 ### Added
 
+- Passkey login refuses a key whose signature counter went back. That is the WebAuthn sign of a copied key; the library flagged it, but the login went through anyway. Synced passkeys, which always report 0, are not affected. The refusal is audited as `denied: key counter went back (possible copy)`. The same check is in VeiraHub, where it was verified live in Chromium with a virtual authenticator.
+
 - `veira run`: when the command is killed by a signal, veira now exits with 128+N, as a shell does: 137 for SIGKILL (an OOM kill, say) and 143 for SIGTERM. It exited 255 before, which a CI system or systemd couldn't tell apart from a failure. Exit codes, stdin, environment and SIGTERM forwarding were checked against a real server.
 
 - GitLab CI template: the `veira.env` dotenv artifact holding the fetched secrets now has `artifacts: access: developer` (GitLab 16.11 or later). Before, anyone who could see the pipeline could download it for its hour, and on a public project that is everyone. The template README now says what GitLab does with the values: dotenv variables are not masked; limits are 5 KB and, by default, 20 variables; there are no line breaks. It recommends `veira run` inside each job for anything sensitive.
