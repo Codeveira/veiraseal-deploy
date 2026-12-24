@@ -7,6 +7,8 @@ All notable changes to this deployment stack are documented here. See
 
 ### Added
 
+- The packaged GitHub Action works: it pointed at `uses: codeveira/veiraseal@v1` and the image `:v1`, neither of which exists while releases are 0.x, so every job using it failed to start. It is now `uses: codeveira/veiraseal@v0` (or a release, `@v0.1.128`); each stable release moves the image tag and the git tag `v0`.
+
 - `import -from infisical` reads secrets as Infisical's own CLI and SDKs see them: `${OTHER}` references expanded (a `DATABASE_URL` built from references used to arrive as the literal `${...}` text) and secret imports included, the path's own secrets winning over imports and a later import over an earlier one. Checked against `infisical export` on a self-hosted Infisical v0.167.
 
 - Event webhooks to Microsoft Teams and Mattermost: a Teams workflow address (`…logic.azure.com/workflows/…` or `…powerplatform.com/…/workflows/…`, which took over from the retired Office 365 connectors) gets each event as an Adaptive Card, and a Mattermost `/hooks/ID` as a chat line, instead of the JSON body they would refuse. In Mattermost and Slack a name can't ping `@channel` or show a link under a false name.
