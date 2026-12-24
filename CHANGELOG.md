@@ -6,6 +6,7 @@ All notable changes to this deployment stack are documented here. See
 ## [Unreleased]
 
 ### Added
+- Leak-check keys can be made, listed and revoked in the web UI too (Settings → Leak check, global admins).
 - MCP tools `secret_activity` (who read or wrote a secret), `unused_secrets` (keys nobody read lately) and `who_has_access` (members, roles, last access review; project-wide metadata tokens only).
 - Leak check for code review (`POST /v1/leak-check`). A tool like Codeveira sends HMACs of the credentials its secret scanning found, keyed with a leak-check key (`veira leakcheck create NAME`). It learns which secret each one is, current or rotated away from, and never a value. Limited to 30 calls a minute, audited as `leakcheck.query`, and a current match fires `secret.leaked`.
 - An MCP server for AI assistants (`POST /v1/mcp`). It shows environments, secret names, versions, who changed what and rotation status, and never a value. It takes only a new metadata token (`veira token create -perm metadata`), which reaches nothing else in the API. Calls are audited as `mcp.call`.
