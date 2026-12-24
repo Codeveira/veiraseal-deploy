@@ -6,6 +6,10 @@ All notable changes to this deployment stack are documented here. See
 ## [Unreleased]
 
 ### Added
+- `.env` now reaches the server for scheduled backups (`VEIRA_BACKUP_DIR`,
+  `_EVERY`, `_KEEP`), passkeys (`VEIRA_WEBAUTHN_RP_ID`, `_ORIGIN`) and the
+  public address SSO and PKI need. Setting them in `.env` used to have no
+  effect, because the compose file didn't pass them to the container.
 - Monitoring: alert rules in `monitoring/alerts.yml` (vault sealed, failed
   scheduled backup, backup that fails its restore check, failed mirror copy,
   backup overdue) and three backup panels on the Grafana dashboard. Needs

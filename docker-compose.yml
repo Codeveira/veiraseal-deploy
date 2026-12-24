@@ -32,6 +32,13 @@ services:
       VEIRA_KEYFILE: /data/veira.key
       VEIRA_LISTEN_ADDR: ${VEIRA_LISTEN_ADDR:-0.0.0.0:8200}
       VEIRA_TRUST_PROXY: ${VEIRA_TRUST_PROXY:-}
+      VEIRA_BACKUP_DIR: ${VEIRA_BACKUP_DIR:-}
+      VEIRA_BACKUP_EVERY: ${VEIRA_BACKUP_EVERY:-}
+      VEIRA_BACKUP_KEEP: ${VEIRA_BACKUP_KEEP:-}
+      VEIRA_WEBAUTHN_RP_ID: ${VEIRA_WEBAUTHN_RP_ID:-}
+      VEIRA_WEBAUTHN_ORIGIN: ${VEIRA_WEBAUTHN_ORIGIN:-}
+      VEIRA_SSO_PUBLIC_BASE_URL: ${VEIRA_SSO_PUBLIC_BASE_URL:-}
+      VEIRA_PKI_PUBLIC_BASE_URL: ${VEIRA_PKI_PUBLIC_BASE_URL:-}
     volumes:
       - ./data:/data
     # Bind to loopback only when a reverse proxy (nginx.conf.example) is
