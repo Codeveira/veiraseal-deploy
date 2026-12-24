@@ -6,6 +6,7 @@ All notable changes to this deployment stack are documented here. See
 ## [Unreleased]
 
 ### Added
+- Fixed: the audit CSV export also neutralizes a cell starting with a line feed or a full-width ＝＋－＠, which some locales read as a formula.
 - Fixed, security: audit webhooks no longer follow a receiver's redirect, which used to carry the signed event to a host the admin never configured. They also refuse link-local addresses, which include the cloud metadata service. The check runs on the address actually dialed.
 - Fixed, security: `veira github-actions-env` (the GitHub Action) wrote each secret line to `::add-mask::` unescaped. The runner decodes `%25`, `%0D` and `%0A` in a command's value, so a secret containing `%25` was masked as a different string and stayed readable in the job log. `%` and CR are now escaped the way actions/toolkit does.
 - Fixed (found by fuzzing): `-format env` wrote a value that starts or ends with a vertical tab, form feed or no-break space without quotes, and reading it back (`veira push`/import, dotenv libraries) lost that character. Such values are quoted now. `-format yaml`, `compose` and `helm` wrote DEL and C1 control characters raw, so YAML readers refused the whole file; they also wrote NEL, U+2028 and U+2029 raw, which readers turned into a space. All of these are escaped now. `-format shell` was fuzzed too: sourcing it never runs anything a value contains.
