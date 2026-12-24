@@ -7,6 +7,8 @@ All notable changes to this deployment stack are documented here. See
 
 ### Added
 
+- Two-factor login: an authenticator code works once. The same code a second time is refused, even within the roughly 90 seconds it stays valid, and so is an older one, per RFC 6238 section 5.2. This covers a code seen over a shoulder or caught in a proxy log. Migration 43 adds `users.totp_step` (SQLite and Postgres). Confirming 2FA setup only checks the code, so it can still be used for the login right after.
+
 - Web UI: an account with two-factor login could not log in from the browser. The UI took every 401 for an expired session, including `/v1/login`'s own `totp_required`/`webauthn_required` answers, so it showed "session expired" and never offered the code field or the passkey button. A wrong password showed the same message. Only a request that carried a session now counts as expired. Checked in Chromium with a virtual authenticator: adding a passkey, logging in with it, and refusing a copied key.
 
 - Passkey login refuses a key whose signature counter went back. That is the WebAuthn sign of a copied key; the library flagged it, but the login went through anyway. Synced passkeys, which always report 0, are not affected. The refusal is audited as `denied: key counter went back (possible copy)`. The same check is in VeiraHub, where it was verified live in Chromium with a virtual authenticator.
