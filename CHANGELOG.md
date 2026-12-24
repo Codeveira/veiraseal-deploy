@@ -6,6 +6,7 @@ All notable changes to this deployment stack are documented here. See
 ## [Unreleased]
 
 ### Added
+- `veira push -prune` deletes in the target the names Seal pushed there before that the environment no longer has, never a secret set there by hand. `-prune -dry-run` lists them first. It works for every target but Vercel. Seal now notes what each push put where (`/v1/projects/{p}/envs/{e}/pushed-names`), so names pushed before this version are left alone.
 - The audit log page shows the newest 200 entries on every licence (`GET /v1/audit/recent`, global admins only). Export, SIEM forwarding and the live tail stay Enterprise.
 - Account security has a "Recent security activity" table: your own logins, failed attempts and security changes from the last 90 days (`GET /v1/whoami/activity`), on every licence.
 - The breakglass account is no longer locked for an hour after ten wrong passwords or codes. Each further failure only holds it for a pause that doubles up to one minute, still far too slow to guess a code. That way nobody who knows its name can shut it while single sign-on is down. The `user.locked_out` alarm still fires.

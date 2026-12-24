@@ -235,6 +235,9 @@ JSON or CSV, and the same entries go to a SIEM when one is set up
 | `pushtarget.set` | Where an environment's secrets are pushed (VeiraForge, GitHub, ...) set |
 | `pushtarget.get` | An environment's push target read |
 | `pushtarget.delete` | An environment's push target removed |
+| `pushednames.list` | The names `veira push` put in a target were read (recorded when denied) |
+| `pushednames.record` | Names `veira push` just put in a target were noted, for `push -prune` |
+| `pushednames.forget` | Names `veira push -prune` deleted in a target were dropped from its list |
 | `webhook.create` | A webhook added |
 | `webhook.delete` | A webhook removed |
 | `webhook.list` | Webhooks listed |
