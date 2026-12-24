@@ -6,6 +6,8 @@ All notable changes to this deployment stack are documented here. See
 ## [Unreleased]
 
 ### Added
+
+- Event webhooks to Microsoft Teams and Mattermost: a Teams workflow address (`…logic.azure.com/workflows/…` or `…powerplatform.com/…/workflows/…`, which took over from the retired Office 365 connectors) gets each event as an Adaptive Card, and a Mattermost `/hooks/ID` as a chat line, instead of the JSON body they would refuse. In Mattermost and Slack a name can't ping `@channel` or show a link under a false name.
 - README: pulling secrets into Kubernetes with External Secrets Operator's `webhook` provider and a read-only machine token (single keys or a whole environment), checked against ESO 3.0 on k3s. No new version needed.
 - Seal v0.1.125: an LDAP server whose certificate names it only in its Common Name (Samba's self-made one) fails with an explanation of what to reissue, not just Go's x509 error.
 - Seal v0.1.124: LDAP can count groups in groups, as Active Directory nests them (`veira ldap set -nested-groups`, or VeiraHub's "Count groups in groups"), so a group mapping for `devops` also covers people in a group inside it. Off by default.
