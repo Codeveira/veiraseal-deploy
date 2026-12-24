@@ -94,7 +94,7 @@ JSON or CSV, and the same entries go to a SIEM when one is set up
 |---|---|
 | `user.create` | An account created |
 | `user.list` | Accounts listed (admins) |
-| `user.login` | A sign-in with a password; `denied` when it failed, `totp_required` / `webauthn_required` when the second factor is next |
+| `user.login` | A sign-in with a password; `denied` when it failed, `locked` when refused because the account is locked for failed attempts, `totp_required` / `webauthn_required` when the second factor is next |
 | `user.login.ldap` | A sign-in through LDAP |
 | `user.login.kerberos` | A sign-in through Kerberos |
 | `user.login.sso` | A sign-in through SSO (OpenID Connect) |
@@ -113,7 +113,8 @@ JSON or CSV, and the same entries go to a SIEM when one is set up
 | `user.logout.veirahub` | VeiraHub ended someone's sessions (back-channel logout) |
 | `user.session_ended` | One of someone's sessions ended from the sessions list |
 | `user.lock` | An admin locked an account |
-| `user.unlock` | An admin unlocked an account |
+| `user.unlock` | An admin unlocked an account (also ending a lock for failed attempts) |
+| `user.locked_out` | An account locked for an hour after 10 wrong passwords or codes in a row; also sent to `account.security` webhooks |
 | `user.totp.enroll` | An authenticator app set up (not yet confirmed) |
 | `user.totp.confirm` | An authenticator app confirmed with a code |
 | `user.totp.disable` | An authenticator app removed |

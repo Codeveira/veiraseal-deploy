@@ -7,6 +7,8 @@ All notable changes to this deployment stack are documented here. See
 
 ### Added
 
+- Ten wrong passwords or second-factor codes in a row lock the account for an hour, even against the right ones. The count is stored in the database, so all replicas share it, and only a complete sign-in clears it. The lock is audited as `user.locked_out` and sent to `account.security` webhooks; `veira user unlock` ends it early. Before, the only limit was 10 attempts per minute per IP, kept in each replica's memory.
+
 - CI tests the PKCS#11 sealer (veira-pkcs11) against a real SoftHSM2 token, including a wrong PIN.
 
 - CI runs the tests that need real services against Postgres, MySQL and OpenLDAP; before, they were skipped. This includes a new test of two replicas on one Postgres database.
