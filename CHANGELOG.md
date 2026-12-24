@@ -6,6 +6,7 @@ All notable changes to this deployment stack are documented here. See
 ## [Unreleased]
 
 ### Added
+- Seal v0.1.122: the licence notice says "1 day left" or "less than a day left" on the last days (it said "1 days left" / "0 days left"); `import` and `check` count in the singular for one secret or key.
 - Seal v0.1.121: the Azure Key Vault sealer records which key version wrapped the master key and unwraps with it, so rotating the key in Key Vault no longer stops the server from unsealing. The service principal now also needs `get` on the key (the "Key Vault Crypto Service Encryption User" role has it). Checked against lowkey-vault, including a real rotation.
 - Seal v0.1.120: the SIEM syslog sink can send over TLS (RFC 5425, `-network tls`, usually port 6514), on every platform; checked against syslog-ng.
 - Seal v0.1.119 (Terraform provider): an environment without a parent no longer plans a replacement on every run; new `veiraseal_project_feature` resource; `terraform import` for environments, groups and group mounts.
