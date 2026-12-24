@@ -6,6 +6,7 @@ All notable changes to this deployment stack are documented here. See
 ## [Unreleased]
 
 ### Added
+- An MCP server for AI assistants (`POST /v1/mcp`). It shows environments, secret names, versions, who changed what and rotation status, and never a value. It takes only a new metadata token (`veira token create -perm metadata`), which reaches nothing else in the API. Calls are audited as `mcp.call`.
 - `veira push -prune` deletes in the target the names Seal pushed there before that the environment no longer has, never a secret set there by hand. `-prune -dry-run` lists them first. It works for every target but Vercel. Seal now notes what each push put where (`/v1/projects/{p}/envs/{e}/pushed-names`), so names pushed before this version are left alone.
 - The audit log page shows the newest 200 entries on every licence (`GET /v1/audit/recent`, global admins only). Export, SIEM forwarding and the live tail stay Enterprise.
 - Account security has a "Recent security activity" table: your own logins, failed attempts and security changes from the last 90 days (`GET /v1/whoami/activity`), on every licence.

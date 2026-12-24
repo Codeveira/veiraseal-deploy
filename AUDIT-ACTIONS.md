@@ -235,6 +235,7 @@ JSON or CSV, and the same entries go to a SIEM when one is set up
 | `pushtarget.set` | Where an environment's secrets are pushed (VeiraForge, GitHub, ...) set |
 | `pushtarget.get` | An environment's push target read |
 | `pushtarget.delete` | An environment's push target removed |
+| `mcp.call` | An AI assistant called an MCP tool with a metadata token (the object is the tool's name); recorded denied for any other token |
 | `pushednames.list` | The names `veira push` put in a target were read (recorded when denied) |
 | `pushednames.record` | Names `veira push` just put in a target were noted, for `push -prune` |
 | `pushednames.forget` | Names `veira push -prune` deleted in a target were dropped from its list |
