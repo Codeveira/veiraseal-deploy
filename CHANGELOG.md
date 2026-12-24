@@ -7,6 +7,8 @@ All notable changes to this deployment stack are documented here. See
 
 ### Added
 
+- Helm chart 0.1.1: every pod restart after the first left the vault sealed. The kubelet's default `fsGroupChangePolicy` made `/data/veira.key` group-readable on each start, and veira refuses such a key file. The chart now sets `OnRootMismatch`, also for releases upgraded with `--reuse-values`. An install from chart 0.1.0 needs the key file's mode put back once; the chart README has the one-line fix. Found on k3s with the local-path provisioner. The error now names the file, its mode and the fix.
+
 - SSO login with Keycloak: a group rule for `devops` now also matches `/devops`, which Keycloak sends when its mapper's "Full group path" is on (the default in its console); before, nobody got the rule's role. A nested group is matched by its whole path (`/eng/devops`). Checked end to end against Keycloak 26.4: PKCE S256, admin by group, no role without it, role gone after leaving the group, disabled user stopped at the IdP.
 
 - S3 backup mirror: a `-backup-mirror-s3-prefix` (or object name) with a space, `+`, `&`, `=` or other characters outside SigV4's unreserved set now works; the request was signed over a differently encoded path than S3 checks, so every upload failed with `SignatureDoesNotMatch`. Checked against SeaweedFS (which validates SigV4) with boto3 as the reference: 1000+ objects listed across pages, a 6 MB backup, prefixes with spaces and UTF-8.
