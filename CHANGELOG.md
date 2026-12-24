@@ -7,6 +7,8 @@ All notable changes to this deployment stack are documented here. See
 
 ### Added
 
+- The `env` format reads back right in the common dotenv parsers. It double-quoted with backslash escapes, which Node's `dotenv` keeps as they are (`say \"hi\"`, `\$`, `\t` arrived with the backslashes), Ruby's `dotenv` 3 keeps `\n` literal in (a multi-line value or a key in PEM became one line), and godotenv cut at an escaped quote. A value now goes in single quotes, read literally by python-dotenv, Node's and Ruby's dotenv, godotenv, Docker Compose and a POSIX shell (checked against each); only one with a `'` (or a carriage return) is double-quoted. `veira import` now also reads quoted values that run over several lines, as those tools write them.
+
 - Render format `gitlab` (`pull -format gitlab`, `render?format=gitlab`): a GitLab CI dotenv report written as GitLab parses it. GitLab keeps everything after `=` literally and expands `$NAME`, so the GitLab CI template (which used `format=env`) passed any value with a space, quote, `#` or `$` on with the quotes and backslashes the env format adds; the template now uses `gitlab`. A value GitLab can't carry (a line break, whitespace at either end) fails the job by name.
 
 - The packaged GitHub Action works: it pointed at `uses: codeveira/veiraseal@v1` and the image `:v1`, neither of which exists while releases are 0.x, so every job using it failed to start. It is now `uses: codeveira/veiraseal@v0` (or a release, `@v0.1.128`); each stable release moves the image tag and the git tag `v0`.
