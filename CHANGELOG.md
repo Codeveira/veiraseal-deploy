@@ -7,6 +7,9 @@ All notable changes to this deployment stack are documented here. See
 
 ### Added
 
+- Postgres: `veira server init` failed with `syntax error at or near "OR"`. Initialization used SQLite's `INSERT OR IGNORE`, so a Postgres-backed vault could not be created at all. Device login (`veira login -device`) and the scheduler's sweep of it also failed, because millisecond timestamps overflowed `int4` columns; migration 44 widens them. The vault and server test suites now also pass with Postgres as the backend.
+- Several replicas on one Postgres database: the background scheduler runs on one replica only, the one holding a Postgres advisory lock, and another takes over if it stops. Checked live with two replicas and a killed leader. Before, every replica ran every job, so key rotations and expiry webhooks happened once per replica.
+
 - Web UI: below Enterprise, the **Audit log** page (which reads through the Enterprise-only export) now has an Enterprise+ badge like Export audit log and explains itself in the table. Before, it showed the server's 403 as an error banner. Smoke-tested in Chromium: project, environment, secret, machine token, user, TOTP setup and login with the code, password change, audit page; no JavaScript errors.
 
 - Two-factor login: an authenticator code works once. The same code a second time is refused, even within the roughly 90 seconds it stays valid, and so is an older one, per RFC 6238 section 5.2. This covers a code seen over a shoulder or caught in a proxy log. Migration 43 adds `users.totp_step` (SQLite and Postgres). Confirming 2FA setup only checks the code, so it can still be used for the login right after.
