@@ -7,6 +7,8 @@ All notable changes to this deployment stack are documented here. See
 
 ### Added
 
+- SSO login with Keycloak: a group rule for `devops` now also matches `/devops`, which Keycloak sends when its mapper's "Full group path" is on (the default in its console); before, nobody got the rule's role. A nested group is matched by its whole path (`/eng/devops`). Checked end to end against Keycloak 26.4: PKCE S256, admin by group, no role without it, role gone after leaving the group, disabled user stopped at the IdP.
+
 - S3 backup mirror: a `-backup-mirror-s3-prefix` (or object name) with a space, `+`, `&`, `=` or other characters outside SigV4's unreserved set now works; the request was signed over a differently encoded path than S3 checks, so every upload failed with `SignatureDoesNotMatch`. Checked against SeaweedFS (which validates SigV4) with boto3 as the reference: 1000+ objects listed across pages, a 6 MB backup, prefixes with spaces and UTF-8.
 
 - The audit log's CSV export guards against formula injection: a cell starting with `=`, `+`, `-`, `@`, a tab or a carriage return (a failed login's typed name, a secret's path) gets a leading `'`, so a spreadsheet shows it rather than running it. The JSON export keeps every value as it is, for checking the chain.
