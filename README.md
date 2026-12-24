@@ -117,6 +117,52 @@ each. There's nothing to add to `.env` or `docker-compose.yml` for these —
 once `veira` is up, point `curl`/the CLI/Terraform provider at it like any
 other admin operation.
 
+## Kubernetes: pulling with External Secrets Operator
+
+Besides pushing a Secret (`veira push -to k8s`), a cluster running
+[External Secrets Operator](https://external-secrets.io) can pull from
+Veira Seal itself, with ESO's generic `webhook` provider and a read-only
+machine token -- no plugin needed (checked with ESO 3.0 on k3s: single
+keys, a whole environment, multi-line and UTF-8 values, and a changed value
+arriving at the next refresh):
+
+```sh
+veira token create myapp -name eso -perm read -env production -allowed-cidrs 10.0.0.0/16
+kubectl create secret generic veira-seal-token -n myapp --from-literal=token=THE_TOKEN
+kubectl label secret veira-seal-token -n myapp external-secrets.io/type=webhook   # ESO insists on it
+```
+
+```yaml
+apiVersion: external-secrets.io/v1
+kind: SecretStore
+metadata: {name: veira-seal, namespace: myapp}
+spec:
+  provider:
+    webhook:
+      url: "https://veira.example.com/v1/projects/myapp/envs/production/secrets/{{ .remoteRef.key }}"
+      headers:
+        Authorization: "Bearer {{ print .auth.token }}"
+      result: {jsonPath: "$.value"}
+      secrets:
+        - {name: auth, secretRef: {name: veira-seal-token, key: token}}
+---
+apiVersion: external-secrets.io/v1
+kind: ExternalSecret
+metadata: {name: myapp-env, namespace: myapp}
+spec:
+  refreshInterval: 1h
+  secretStoreRef: {name: veira-seal, kind: SecretStore}
+  target: {name: myapp-env}
+  data:
+    - {secretKey: DB_URL, remoteRef: {key: DB_URL}}
+```
+
+For the whole environment in one Secret, point a second store at
+`.../envs/{{ .remoteRef.key }}/render?format=json` with `result: {jsonPath: "$"}`
+and use `dataFrom: [{extract: {key: production}}]`. Every refresh is a
+read, and every read goes in the audit log: keep `refreshInterval` long
+(an hour, or more) rather than ESO's usual seconds.
+
 ## Where things live
 
 ```

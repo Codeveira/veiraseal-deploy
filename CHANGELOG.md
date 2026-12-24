@@ -6,6 +6,7 @@ All notable changes to this deployment stack are documented here. See
 ## [Unreleased]
 
 ### Added
+- README: pulling secrets into Kubernetes with External Secrets Operator's `webhook` provider and a read-only machine token (single keys or a whole environment), checked against ESO 3.0 on k3s. No new version needed.
 - Seal v0.1.125: an LDAP server whose certificate names it only in its Common Name (Samba's self-made one) fails with an explanation of what to reissue, not just Go's x509 error.
 - Seal v0.1.124: LDAP can count groups in groups, as Active Directory nests them (`veira ldap set -nested-groups`, or VeiraHub's "Count groups in groups"), so a group mapping for `devops` also covers people in a group inside it. Off by default.
 - Seal v0.1.123: Kerberos login takes tickets from an MIT KDC (1.20 and later); they were refused because their PAC lacks the Windows logon info, which Seal doesn't use. Checked against a real MIT KDC.
