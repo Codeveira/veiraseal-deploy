@@ -7,6 +7,8 @@ All notable changes to this deployment stack are documented here. See
 
 ### Added
 
+- S3 backup mirror: a `-backup-mirror-s3-prefix` (or object name) with a space, `+`, `&`, `=` or other characters outside SigV4's unreserved set now works; the request was signed over a differently encoded path than S3 checks, so every upload failed with `SignatureDoesNotMatch`. Checked against SeaweedFS (which validates SigV4) with boto3 as the reference: 1000+ objects listed across pages, a 6 MB backup, prefixes with spaces and UTF-8.
+
 - The audit log's CSV export guards against formula injection: a cell starting with `=`, `+`, `-`, `@`, a tab or a carriage return (a failed login's typed name, a secret's path) gets a leading `'`, so a spreadsheet shows it rather than running it. The JSON export keeps every value as it is, for checking the chain.
 
 - The `swarm` script no longer stops at an empty secret. Docker refuses one ("data is empty"), and with `set -e` the script ended there, every later secret left uncreated; it now skips it, saying so on stderr. Checked on Docker 29 in swarm mode, the values read back byte-for-byte from `/run/secrets`.
