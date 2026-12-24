@@ -6,6 +6,7 @@ All notable changes to this deployment stack are documented here. See
 ## [Unreleased]
 
 ### Added
+- Seal v0.1.121: the Azure Key Vault sealer records which key version wrapped the master key and unwraps with it, so rotating the key in Key Vault no longer stops the server from unsealing. The service principal now also needs `get` on the key (the "Key Vault Crypto Service Encryption User" role has it). Checked against lowkey-vault, including a real rotation.
 - Seal v0.1.120: the SIEM syslog sink can send over TLS (RFC 5425, `-network tls`, usually port 6514), on every platform; checked against syslog-ng.
 - Seal v0.1.119 (Terraform provider): an environment without a parent no longer plans a replacement on every run; new `veiraseal_project_feature` resource; `terraform import` for environments, groups and group mounts.
 - Seal v0.1.116–v0.1.118: the SFTP backup mirror works with a known_hosts written by OpenSSH (it used to fail with "key mismatch" when the server also had an ECDSA key) and names a missing directory; S3 mirror errors show the S3 code and message; PKI common names may contain spaces; `pki revoke` accepts a serial as OpenSSL prints it.
