@@ -7,6 +7,8 @@ All notable changes to this deployment stack are documented here. See
 
 ### Added
 
+- The `k8s` format keeps an empty secret: it wrote `KEY:` with nothing after it, which YAML reads as null and `kubectl apply` as "remove this key", so the variable was missing from the Secret. It is now `KEY: ""` (checked on k3s, with every other value byte-for-byte).
+
 - The `properties` format writes a character past the BMP (an emoji, some CJK) as a UTF-16 surrogate pair: it wrote `\u1f511`, which Java reads as four digits and a stray `1`. Checked with `java.util.Properties.load` (JDK 21).
 
 - The `systemd` format works with `EnvironmentFile=`. It wrote every value as `$'...'`, which systemd doesn't parse (that's bash), so a service got `$'value'` with the dollar and quotes in every variable. It now uses single quotes, and double quotes with `\" \\ \` \$` escapes for a value with a `'`; checked against systemd 257 with line breaks, tabs, carriage returns, quotes and `$`.
