@@ -7,6 +7,8 @@ All notable changes to this deployment stack are documented here. See
 
 ### Added
 
+- Helm chart 0.1.2: `database.existingSecret` (a Postgres DSN from a Secret), and `replicaCount > 1` with Postgres plus the key from a Secret; the chart refuses other combinations. Fixed: with `sealer.existingSecret`, the key file was mounted 0644 at a path where veira refuses a key readable by others, so the vault started sealed. It is now mounted under `/run/secrets/sealer`. Checked on k3s with two replicas on Postgres: both unseal, one runs the background jobs, and a token and data from one replica work on the other.
+
 - Postgres: replicas starting at once no longer race through the same migrations, where one failed on `schema_migrations`. Migrations now run under an advisory lock.
 
 - Postgres: `veira server init` failed with `syntax error at or near "OR"`. Initialization used SQLite's `INSERT OR IGNORE`, so a Postgres-backed vault could not be created at all. Device login (`veira login -device`) and the scheduler's sweep of it also failed, because millisecond timestamps overflowed `int4` columns; migration 44 widens them. The vault and server test suites now also pass with Postgres as the backend.
