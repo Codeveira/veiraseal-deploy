@@ -7,6 +7,8 @@ All notable changes to this deployment stack are documented here. See
 
 ### Added
 
+- The `swarm` script no longer stops at an empty secret. Docker refuses one ("data is empty"), and with `set -e` the script ended there, every later secret left uncreated; it now skips it, saying so on stderr. Checked on Docker 29 in swarm mode, the values read back byte-for-byte from `/run/secrets`.
+
 - The `k8s` format keeps an empty secret: it wrote `KEY:` with nothing after it, which YAML reads as null and `kubectl apply` as "remove this key", so the variable was missing from the Secret. It is now `KEY: ""` (checked on k3s, with every other value byte-for-byte).
 
 - The `properties` format writes a character past the BMP (an emoji, some CJK) as a UTF-16 surrogate pair: it wrote `\u1f511`, which Java reads as four digits and a stray `1`. Checked with `java.util.Properties.load` (JDK 21).
