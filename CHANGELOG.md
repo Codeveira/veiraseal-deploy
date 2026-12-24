@@ -7,6 +7,8 @@ All notable changes to this deployment stack are documented here. See
 
 ### Added
 
+- The audit log's CSV export guards against formula injection: a cell starting with `=`, `+`, `-`, `@`, a tab or a carriage return (a failed login's typed name, a secret's path) gets a leading `'`, so a spreadsheet shows it rather than running it. The JSON export keeps every value as it is, for checking the chain.
+
 - The `swarm` script no longer stops at an empty secret. Docker refuses one ("data is empty"), and with `set -e` the script ended there, every later secret left uncreated; it now skips it, saying so on stderr. Checked on Docker 29 in swarm mode, the values read back byte-for-byte from `/run/secrets`.
 
 - The `k8s` format keeps an empty secret: it wrote `KEY:` with nothing after it, which YAML reads as null and `kubectl apply` as "remove this key", so the variable was missing from the Secret. It is now `KEY: ""` (checked on k3s, with every other value byte-for-byte).
