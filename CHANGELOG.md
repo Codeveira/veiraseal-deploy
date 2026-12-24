@@ -6,6 +6,7 @@ All notable changes to this deployment stack are documented here. See
 ## [Unreleased]
 
 ### Added
+- Fixed (found by fuzzing): `-format env` wrote a value that starts or ends with a vertical tab, form feed or no-break space without quotes, and reading it back (`veira push`/import, dotenv libraries) lost that character. Such values are quoted now. `-format yaml`, `compose` and `helm` wrote DEL and C1 control characters raw, so YAML readers refused the whole file; they also wrote NEL, U+2028 and U+2029 raw, which readers turned into a space. All of these are escaped now. `-format shell` was fuzzed too: sourcing it never runs anything a value contains.
 
 - `server serve` with `-backup-dir` / `VEIRA_BACKUP_DIR` on Postgres now refuses to start and tells you why. Scheduled backups copy the SQLite file, so before, every backup failed later, on every replica. On Postgres, use pg_dump, pg_basebackup or snapshots.
 
