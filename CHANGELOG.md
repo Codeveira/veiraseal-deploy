@@ -6,6 +6,7 @@ All notable changes to this deployment stack are documented here. See
 ## [Unreleased]
 
 ### Added
+- The leak check reuses each key's HMAC index for a minute instead of decrypting the whole vault on every call.
 - Leak-check keys can be made, listed and revoked in the web UI too (Settings → Leak check, global admins).
 - MCP tools `secret_activity` (who read or wrote a secret), `unused_secrets` (keys nobody read lately) and `who_has_access` (members, roles, last access review; project-wide metadata tokens only).
 - Leak check for code review (`POST /v1/leak-check`). A tool like Codeveira sends HMACs of the credentials its secret scanning found, keyed with a leak-check key (`veira leakcheck create NAME`). It learns which secret each one is, current or rotated away from, and never a value. Limited to 60 calls a minute per key (120 per address), audited as `leakcheck.query`, and a current match fires `secret.leaked`.
