@@ -7,6 +7,8 @@ All notable changes to this deployment stack are documented here. See
 
 ### Added
 
+- Postgres: replicas starting at once no longer race through the same migrations, where one failed on `schema_migrations`. Migrations now run under an advisory lock.
+
 - Postgres: `veira server init` failed with `syntax error at or near "OR"`. Initialization used SQLite's `INSERT OR IGNORE`, so a Postgres-backed vault could not be created at all. Device login (`veira login -device`) and the scheduler's sweep of it also failed, because millisecond timestamps overflowed `int4` columns; migration 44 widens them. The vault and server test suites now also pass with Postgres as the backend.
 - Several replicas on one Postgres database: the background scheduler runs on one replica only, the one holding a Postgres advisory lock, and another takes over if it stops. Checked live with two replicas and a killed leader. Before, every replica ran every job, so key rotations and expiry webhooks happened once per replica.
 
