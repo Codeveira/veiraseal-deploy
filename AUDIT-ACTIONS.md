@@ -249,6 +249,7 @@ JSON or CSV, and the same entries go to a SIEM when one is set up
 | `system.unseal.recovery` | The vault unsealed with the recovery key or recovery shares |
 | `system.rotatemasterkey` | The master key replaced |
 | `audit.export` | The audit log exported |
+| `audit.view` | Someone who isn't a global admin asked for the newest audit entries (`GET /v1/audit/recent`); recorded only when denied |
 | `audit.verify` | The audit log's hash chain checked |
 | `audit.stream.start` | Someone started following the audit log live (`veira audit stream`) |
 | `audit.stream.end` | Someone stopped following the audit log live |

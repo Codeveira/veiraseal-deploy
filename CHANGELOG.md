@@ -6,6 +6,8 @@ All notable changes to this deployment stack are documented here. See
 ## [Unreleased]
 
 ### Added
+- The audit log page shows the newest 200 entries on every licence (`GET /v1/audit/recent`, global admins only). Export, SIEM forwarding and the live tail stay Enterprise.
+- Account security has a "Recent security activity" table: your own logins, failed attempts and security changes from the last 90 days (`GET /v1/whoami/activity`), on every licence.
 - The breakglass account is no longer locked for an hour after ten wrong passwords or codes. Each further failure only holds it for a pause that doubles up to one minute, still far too slow to guess a code. That way nobody who knows its name can shut it while single sign-on is down. The `user.locked_out` alarm still fires.
 - Fixed: the audit CSV export also neutralizes a cell starting with a line feed or a full-width ＝＋－＠, which some locales read as a formula.
 - Fixed, security: audit webhooks no longer follow a receiver's redirect, which used to carry the signed event to a host the admin never configured. They also refuse link-local addresses, which include the cloud metadata service. The check runs on the address actually dialed.
