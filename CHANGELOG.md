@@ -6,6 +6,7 @@ All notable changes to this deployment stack are documented here. See
 ## [Unreleased]
 
 ### Added
+- The breakglass account is no longer locked for an hour after ten wrong passwords or codes. Each further failure only holds it for a pause that doubles up to one minute, still far too slow to guess a code. That way nobody who knows its name can shut it while single sign-on is down. The `user.locked_out` alarm still fires.
 - Fixed: the audit CSV export also neutralizes a cell starting with a line feed or a full-width ＝＋－＠, which some locales read as a formula.
 - Fixed, security: audit webhooks no longer follow a receiver's redirect, which used to carry the signed event to a host the admin never configured. They also refuse link-local addresses, which include the cloud metadata service. The check runs on the address actually dialed.
 - Fixed, security: `veira github-actions-env` (the GitHub Action) wrote each secret line to `::add-mask::` unescaped. The runner decodes `%25`, `%0D` and `%0A` in a command's value, so a secret containing `%25` was masked as a different string and stayed readable in the job log. `%` and CR are now escaped the way actions/toolkit does.
