@@ -7,6 +7,8 @@ All notable changes to this deployment stack are documented here. See
 
 ### Added
 
+- Web UI: an account with two-factor login could not log in from the browser. The UI took every 401 for an expired session, including `/v1/login`'s own `totp_required`/`webauthn_required` answers, so it showed "session expired" and never offered the code field or the passkey button. A wrong password showed the same message. Only a request that carried a session now counts as expired. Checked in Chromium with a virtual authenticator: adding a passkey, logging in with it, and refusing a copied key.
+
 - Passkey login refuses a key whose signature counter went back. That is the WebAuthn sign of a copied key; the library flagged it, but the login went through anyway. Synced passkeys, which always report 0, are not affected. The refusal is audited as `denied: key counter went back (possible copy)`. The same check is in VeiraHub, where it was verified live in Chromium with a virtual authenticator.
 
 - `veira run`: when the command is killed by a signal, veira now exits with 128+N, as a shell does: 137 for SIGKILL (an OOM kill, say) and 143 for SIGTERM. It exited 255 before, which a CI system or systemd couldn't tell apart from a failure. Exit codes, stdin, environment and SIGTERM forwarding were checked against a real server.
