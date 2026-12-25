@@ -50,6 +50,16 @@ groups:
           summary: "Access to {{ $labels.project }} hasn't been reviewed in 90 days"
           description: "Run `veira access-review {{ $labels.project }}`, check who has access, then `veira access-review confirm {{ $labels.project }}`."
 
+      - alert: VeiraSecretRotationOverdue
+        # Secrets with a rotation policy (veira rotate-policy) past due. The
+        # server also fires a secret.rotation_due webhook on each sweep.
+        expr: veira_secrets_rotation_overdue > 0
+        for: 1h
+        labels: {severity: warning}
+        annotations:
+          summary: "{{ $value }} secret(s) in {{ $labels.project }} are overdue for rotation"
+          description: "`veira attention` or `veira rotation-status {{ $labels.project }}/ENV` lists them: rotate each, e.g. with `veira rotate`."
+
       - alert: VeiraSealed
         expr: veira_sealed == 1
         for: 5m
