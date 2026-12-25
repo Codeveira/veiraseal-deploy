@@ -115,6 +115,7 @@ JSON or CSV, and the same entries go to a SIEM when one is set up
 | `user.lock` | An admin locked an account |
 | `user.unlock` | An admin unlocked an account (also ending a lock for failed attempts) |
 | `user.require_two_factor` | An admin turned requiring two-factor login on or off (`veira 2fa require`); on/off is in the outcome |
+| `user.idle_logout` | An admin set after how many minutes without use a login stops working (`veira user idle-logout`); the minutes are in the outcome |
 | `user.inactive_policy` | An admin set after how many days without use an account is locked (`veira user inactive-days`); the days are in the outcome |
 | `user.disabled_inactive` | The server locked an account not used for the configured days (actor `system`); also sent to `account.security` webhooks |
 | `user.locked_out` | An account locked for an hour after 10 wrong passwords or codes in a row; also sent to `account.security` webhooks |
