@@ -6,6 +6,7 @@ All notable changes to this deployment stack are documented here. See
 ## [Unreleased]
 
 ### Added
+- The sign-in settings reported to VeiraHub carry what `veira attention` lists, by kind; VeiraHub v0.59+ shows it.
 - `veira attention` and `veira_attention_items{kind="backup"}`: a failed scheduled backup, restore drill or mirror copy.
 - `veira attention` (and `veira_attention_items{kind="integration"}`): forwarding to the SIEM failing, or a webhook whose last delivery failed.
 - `veira expires PROJECT/ENV KEY DATE|-clear` (`PUT .../secrets/{name}/expiry`): when a secret's value stops working outside the vault; rotation-status, the rotation_due webhook, the overdue metric and `veira attention` use it as the deadline, attention warns 14 days ahead.
