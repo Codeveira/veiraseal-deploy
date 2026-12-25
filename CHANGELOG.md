@@ -7,6 +7,8 @@ All notable changes to this deployment stack are documented here. See
 
 ### Added
 
+- `veira server doctor` reports the free disk space where an SQLite database is, warning on the same rule as `veira attention` (under 2 GB or a twentieth free).
+
 - `veira doctor` says until when the server's HTTPS certificate is valid, and warns with under two weeks left (whoever terminates TLS: `-tls-domain` or a reverse proxy).
 
 - `/metrics` gets `veira_database_size_bytes`, and on Postgres `veira_database_table_size_bytes{table}` (the 8 largest).
