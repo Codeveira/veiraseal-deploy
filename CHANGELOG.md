@@ -6,6 +6,7 @@ All notable changes to this deployment stack are documented here. See
 ## [Unreleased]
 
 ### Added
+- Connected to VeiraHub v0.54.0 or later, Veira Seal replaces its Tool API token about every 90 days on its own (the old one works for another hour).
 - `veira attention` lists machine tokens in use that stop working within 7 days, with the rotate command.
 - `veira attention` lists machine tokens made before the lifetime limit that outlive it; the settings page has the limit too.
 - The sign-in settings reported to VeiraHub include the machine token lifetime limit.
