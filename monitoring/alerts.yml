@@ -53,8 +53,9 @@ groups:
       - alert: VeiraNeedsAttention
         # What `veira attention` lists that the other alerts don't cover:
         # machine tokens (unused, about to stop, over the limit), admins
-        # without a second factor, calls to VeiraHub failing.
-        expr: veira_attention_items{kind=~"token|two_factor|veirahub"} > 0
+        # without a second factor, calls to VeiraHub, the SIEM or a
+        # webhook failing.
+        expr: veira_attention_items{kind=~"token|two_factor|veirahub|integration"} > 0
         for: 6h
         labels: {severity: info}
         annotations:
