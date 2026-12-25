@@ -1,6 +1,6 @@
 {
   "uid": "veiraseal-overview",
-  "title": "Veira Seal \u2014 Overview",
+  "title": "Veira Seal — Overview",
   "tags": [
     "veiraseal"
   ],
@@ -817,6 +817,59 @@
         "tooltip": {
           "mode": "multi"
         }
+      }
+    },
+    {
+      "id": 17,
+      "type": "stat",
+      "title": "Needs attention",
+      "gridPos": {
+        "h": 4,
+        "w": 6,
+        "x": 0,
+        "y": 45
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "veiraseal-prometheus"
+      },
+      "targets": [
+        {
+          "expr": "sum(veira_attention_items)",
+          "instant": true,
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 1
+              }
+            ]
+          },
+          "description": "What veira attention lists; by kind in veira_attention_items."
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "graphMode": "none",
+        "textMode": "auto"
       }
     }
   ]
