@@ -55,7 +55,7 @@ groups:
         # machine tokens (unused, about to stop, over the limit), admins
         # without a second factor, calls to VeiraHub, the SIEM or a
         # webhook failing.
-        expr: veira_attention_items{kind=~"token|two_factor|veirahub|integration"} > 0
+        expr: veira_attention_items{kind=~"token|two_factor|veirahub|integration|pki"} > 0
         for: 6h
         labels: {severity: info}
         annotations:

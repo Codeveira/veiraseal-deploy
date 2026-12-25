@@ -6,6 +6,7 @@ All notable changes to this deployment stack are documented here. See
 ## [Unreleased]
 
 ### Added
+- `veira attention` and `veira_attention_items{kind="pki"}`: a project's root or intermediate CA expiring within 30 days, or expired.
 - The sign-in settings reported to VeiraHub carry what `veira attention` lists, by kind; VeiraHub v0.59+ shows it.
 - `veira attention` and `veira_attention_items{kind="backup"}`: a failed scheduled backup, restore drill or mirror copy.
 - `veira attention` (and `veira_attention_items{kind="integration"}`): forwarding to the SIEM failing, or a webhook whose last delivery failed.
