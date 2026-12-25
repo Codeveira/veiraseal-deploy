@@ -23,6 +23,11 @@ fi
 
 stamp="$(date -u +%Y%m%dT%H%M%SZ)"
 mkdir -p backup
+# A run killed between the snapshot and the move left its snapshot in
+# ./data; it's never a backup (not in ./backup), just a copy of the database
+# lying about. Owned by the vault's UID, so removed from inside a container.
+docker run --rm --network none -v "$PWD/data":/data busybox:1.37 \
+    find /data -maxdepth 1 -name 'backup-*.db' -mmin +60 -delete
 
 # The container has no shell (distroless) so there's no `rm`/`mv` inside it
 # to clean up with — instead write straight into ./data, which is the same
