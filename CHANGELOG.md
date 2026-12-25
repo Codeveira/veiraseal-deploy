@@ -6,6 +6,7 @@ All notable changes to this deployment stack are documented here. See
 ## [Unreleased]
 
 ### Added
+- A new SIEM destination drops the old one's failure from `veira attention` right away.
 
 - `veira attention` (kind `pki`) also warns 30 days before the CA certificate LDAP's TLS is checked against runs out. `ldap set`'s `-ca-cert-file` is now in the usage.
 
