@@ -137,6 +137,7 @@ JSON or CSV, and the same entries go to a SIEM when one is set up
 | `token.create` | A machine token created |
 | `token.list` | A project's tokens listed |
 | `token.list_all` | Every token in the vault listed (admins) |
+| `token.max_days` | An admin set the longest a machine token made by hand may work (`veira token max-days`); the days are in the outcome |
 | `token.rotate` | A token replaced with a new one (the old one may keep working for a grace period) |
 | `token.revoke` | A token revoked |
 | `token.expiring` | The scheduler found a token that expires soon (actor `system`) |
