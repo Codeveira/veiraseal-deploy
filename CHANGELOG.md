@@ -6,6 +6,7 @@ All notable changes to this deployment stack are documented here. See
 ## [Unreleased]
 
 ### Added
+- New passwords that are too easy to guess are refused: common ones, simple patterns, or the account's own name with digits around it (NIST SP 800-63B). Checked locally. Existing passwords keep working.
 - `veira 2fa require on` (`PUT /v1/require-2fa`): every account that logs in with a password (local or LDAP) must set up an authenticator app or a passkey first. Until then other calls get 403 `2fa_setup_required` and the web UI opens Account security. The last second factor can't be turned off. SSO accounts and machine tokens aren't affected.
 - `veira user inactive-days DAYS` (`PUT /v1/inactive-policy`): lock an account with no login and no use of its login tokens for 30–3650 days and revoke its tokens. Global admins and break-glass accounts are left out. It stays locked through VeiraHub until `veira user unlock`, which restarts the count. `veira user list` marks who goes within a week. Audited as `user.disabled_inactive` and sent to `account.security` webhooks; metric `veira_users_soon_disabled`.
 - Metric `veira_access_review_last_timestamp_seconds{project}` and alert VeiraAccessReviewOverdue (90 days by default).
