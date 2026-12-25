@@ -6,6 +6,7 @@ All notable changes to this deployment stack are documented here. See
 ## [Unreleased]
 
 ### Added
+- `veira attention` also lists machine tokens that still work but haven't been used for 90 days, with the command to revoke each.
 - `veira attention` also lists admins without a second factor.
 - The sign-in settings reported to VeiraHub include how many admins have no second factor (break-glass accounts left out).
 - Metric `veira_secrets_rotation_overdue{project}` and alert VeiraSecretRotationOverdue.
