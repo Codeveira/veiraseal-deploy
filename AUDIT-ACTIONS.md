@@ -116,6 +116,7 @@ JSON or CSV, and the same entries go to a SIEM when one is set up
 | `user.lock` | An admin locked an account |
 | `user.unlock` | An admin unlocked an account (also ending a lock for failed attempts) |
 | `user.require_two_factor` | An admin turned requiring two-factor login on or off (`veira 2fa require`); on/off is in the outcome |
+| `user.check_breached_passwords` | An admin turned looking new passwords up in Have I Been Pwned on or off (Settings → Users); on/off is in the outcome |
 | `vault.attention` | Someone other than a global admin asked what needs attention (`veira attention`); only refusals are recorded |
 | `user.idle_logout` | An admin set after how many minutes without use a login stops working (`veira user idle-logout`); the minutes are in the outcome |
 | `user.inactive_policy` | An admin set after how many days without use an account is locked (`veira user inactive-days`); the days are in the outcome |

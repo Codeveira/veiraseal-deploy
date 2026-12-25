@@ -7,6 +7,9 @@ All notable changes to this deployment stack are documented here. See
 
 ### Added
 
+- With VeiraHub v0.70+, the hub's saved baseline (What each tool should ask) applies wherever it's stricter than the settings here: two-factor login, idle logout, locking unused accounts, the machine token limit, the access review interval and the Have I Been Pwned check. Settings → Users shows what the hub sets.
+- Settings → Users → breached passwords (`PUT /v1/breached-passwords`): optionally refuse a new password that's in a known data breach, by asking Have I Been Pwned with k-anonymity. Off by default; if the service can't be reached the password goes through. Audited as `user.check_breached_passwords`.
+
 - `veira recipient keygen` notes that an e2ee recipient key is X25519, which isn't post-quantum (a hybrid X25519 + ML-KEM key is planned).
 
 - `backup.sh` removes a snapshot a killed run left in `./data` (over an hour old).
