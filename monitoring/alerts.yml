@@ -65,6 +65,15 @@ groups:
         annotations:
           summary: "Veira Seal's {{ $labels.what }} file system is running out of space"
           description: Once the database's is full, writes (secrets included) fail; once the backups', scheduled backups do. Free some up or grow the disk.
+      - alert: VeiraTLSCertificateNotRenewed
+        # Veira Seal v0.1.187+, with -tls-domain; the same rule as veira
+        # attention. Let's Encrypt certificates are renewed 30 days ahead.
+        expr: veira_tls_certificate_expiry_timestamp_seconds - time() < 14 * 86400
+        for: 1h
+        labels: {severity: warning}
+        annotations:
+          summary: "Veira Seal's HTTPS certificate for {{ $labels.name }} hasn't been renewed"
+          description: It expires within two weeks, and clients refuse to connect once it has. Renewing needs -addr reachable by Let's Encrypt on port 443; the server log says why it failed.
       - alert: VeiraNeedsAttention
         # What `veira attention` lists that the other alerts don't cover:
         # machine tokens (unused, about to stop, over the limit), admins

@@ -6,6 +6,8 @@ All notable changes to this deployment stack are documented here. See
 ## [Unreleased]
 
 ### Added
+
+- With `-tls-domain`, `veira attention` points out an HTTPS certificate that hasn't been renewed (under 14 days left; Let's Encrypt renews 30 days ahead) or has expired. `/metrics` gets `veira_tls_certificate_expiry_timestamp_seconds{name}`, and the alert rules `VeiraTLSCertificateNotRenewed`.
 - Fixed (v0.1.186): only a changed SIEM destination clears the old failure; setting the same one again keeps it.
 - The server checks the audit log's hash chain and signatures daily on its own (a few minutes after start, then every 24 hours); one that doesn't check out is in `veira attention` (new kind `audit`), with metrics `veira_audit_check_ok` and `veira_audit_check_timestamp_seconds` and alert VeiraAuditLogTampered.
 - `veira attention` (kind backup) points out the SQLite database's or `-backup-dir`'s file system running out of space (under 2 GB or a twentieth of the disk); metrics `veira_disk_free_bytes{what}` and `veira_disk_total_bytes{what}`, and alert VeiraDiskLow.
