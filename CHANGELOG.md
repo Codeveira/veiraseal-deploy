@@ -7,6 +7,8 @@ All notable changes to this deployment stack are documented here. See
 
 ### Added
 
+- `veira doctor` says until when the server's HTTPS certificate is valid, and warns with under two weeks left (whoever terminates TLS: `-tls-domain` or a reverse proxy).
+
 - `/metrics` gets `veira_database_size_bytes`, and on Postgres `veira_database_table_size_bytes{table}` (the 8 largest).
 
 - With `-tls-domain`, `veira attention` points out an HTTPS certificate that hasn't been renewed (under 14 days left; Let's Encrypt renews 30 days ahead) or has expired. `/metrics` gets `veira_tls_certificate_expiry_timestamp_seconds{name}`, and the alert rules `VeiraTLSCertificateNotRenewed`.
