@@ -7,6 +7,8 @@ All notable changes to this deployment stack are documented here. See
 
 ### Added
 
+- `veira attention` (kind `pki`) also warns 30 days before the CA certificate LDAP's TLS is checked against runs out. `ldap set`'s `-ca-cert-file` is now in the usage.
+
 - `veira attention` (kind `pki`) warns 30 days before the CA certificate an enabled mTLS login rule checks client certificates against runs out.
 
 - `veira attention` (and Settings → Needs attention) lists a dynamic secret's credential that expired over 15 minutes ago but couldn't be dropped from its database, where it still works, with the `veira dynamic revoke` to retry.
