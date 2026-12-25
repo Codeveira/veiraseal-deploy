@@ -50,6 +50,13 @@ groups:
           summary: "Access to {{ $labels.project }} hasn't been reviewed in 90 days"
           description: "Run `veira access-review {{ $labels.project }}`, check who has access, then `veira access-review confirm {{ $labels.project }}`."
 
+      - alert: VeiraAuditLogTampered
+        # Veira Seal v0.1.185+: the server's daily check of the audit log.
+        expr: veira_audit_check_ok == 0
+        labels: {severity: critical}
+        annotations:
+          summary: Veira Seal's audit log doesn't check out
+          description: Its hash chain or signatures are broken, so entries may have been changed or removed. Run veira audit verify, and compare with the SIEM's copy.
       - alert: VeiraDiskLow
         # Veira Seal v0.1.184+; the same rule as veira attention.
         expr: veira_disk_free_bytes < 2e9 or veira_disk_free_bytes * 20 < veira_disk_total_bytes
