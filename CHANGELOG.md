@@ -6,6 +6,7 @@ All notable changes to this deployment stack are documented here. See
 ## [Unreleased]
 
 ### Added
+- Web UI: Settings → Users has a sign-in policy section: require two-factor login, log out after minutes without use, lock accounts unused for days. Before, these were only in the CLI and API.
 - `veira user idle-logout MINUTES` (GET/PUT /v1/idle-logout): a login ends after that many minutes without a request (15 to 720; 0, the default, is off). Logins already made follow it, and machine tokens aren't affected. Audited as user.idle_logout.
 - A login through VeiraHub now also ends after the hub's idle time (session.idle_minutes in its pushed configuration), not only after its maximum length.
 - New passwords that are too easy to guess are refused: common ones, simple patterns, or the account's own name with digits around it (NIST SP 800-63B). Checked locally. Existing passwords keep working.
