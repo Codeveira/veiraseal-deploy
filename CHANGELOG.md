@@ -6,6 +6,7 @@ All notable changes to this deployment stack are documented here. See
 ## [Unreleased]
 
 ### Added
+- `veira attention` (kind backup) points out the SQLite database's or `-backup-dir`'s file system running out of space (under 2 GB or a twentieth of the disk); metrics `veira_disk_free_bytes{what}` and `veira_disk_total_bytes{what}`, and alert VeiraDiskLow.
 - A new SIEM destination drops the old one's failure from `veira attention` right away.
 
 - `veira attention` (kind `pki`) also warns 30 days before the CA certificate LDAP's TLS is checked against runs out. `ldap set`'s `-ca-cert-file` is now in the usage.
