@@ -871,6 +871,49 @@
         "graphMode": "none",
         "textMode": "auto"
       }
+    },
+    {
+      "id": 18,
+      "type": "timeseries",
+      "title": "Free disk space",
+      "gridPos": {
+        "h": 8,
+        "w": 18,
+        "x": 6,
+        "y": 45
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "veiraseal-prometheus"
+      },
+      "targets": [
+        {
+          "expr": "veira_disk_free_bytes",
+          "legendFormat": "{{what}}",
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "drawStyle": "line",
+            "fillOpacity": 10,
+            "lineWidth": 1
+          },
+          "unit": "decbytes"
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      },
+      "description": "Free space where the SQLite database and the backups are (Veira Seal v0.1.184+). veira attention points out under 2 GB or a twentieth of the disk."
     }
   ]
 }
