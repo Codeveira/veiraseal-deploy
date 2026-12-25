@@ -6,6 +6,7 @@ All notable changes to this deployment stack are documented here. See
 ## [Unreleased]
 
 ### Added
+- `veira expires PROJECT/ENV KEY DATE|-clear` (`PUT .../secrets/{name}/expiry`): when a secret's value stops working outside the vault; rotation-status, the rotation_due webhook, the overdue metric and `veira attention` use it as the deadline, attention warns 14 days ahead.
 - Metric `veira_attention_items{kind}` and alert VeiraNeedsAttention: what `veira attention` lists, for one alert.
 - `veira attention` says when the last 3 or more calls to VeiraHub failed, and why.
 - `veira token max-days -apply` / `POST /v1/token-policy/apply`: shorten machine tokens already made that outlive the limit.

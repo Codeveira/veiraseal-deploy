@@ -33,6 +33,7 @@ JSON or CSV, and the same entries go to a SIEM when one is set up
 | `secret.kind.set` | A secret's kind (password, certificate, ...) set |
 | `secret.protect.set` | A secret marked protected (changes need a change request) or unmarked |
 | `secret.rotation_policy.set` | How often a secret has to be rotated set or cleared |
+| `secret.expiry.set` | When a secret's current value stops working outside the vault set or cleared |
 | `secret.rotation_status` | The rotation status report of an environment read |
 | `secret.rotation_due` | The scheduler found a secret overdue for rotation (actor `system`) |
 | `secret.mirror.create` | A secret copied into a mirroring environment |
