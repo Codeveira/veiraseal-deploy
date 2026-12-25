@@ -6,6 +6,7 @@ All notable changes to this deployment stack are documented here. See
 ## [Unreleased]
 
 ### Added
+- `veira attention` also lists admins without a second factor.
 - The sign-in settings reported to VeiraHub include how many admins have no second factor (break-glass accounts left out).
 - Metric `veira_secrets_rotation_overdue{project}` and alert VeiraSecretRotationOverdue.
 - `veira attention` / `GET /v1/attention` and a box in the web UI settings: projects whose access review is over 90 days old, overdue secret rotations, and licence notices, in one list.
