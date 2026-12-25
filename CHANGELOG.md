@@ -7,6 +7,8 @@ All notable changes to this deployment stack are documented here. See
 
 ### Added
 
+- A scheduled backup gets its name only once written whole and synced, so a disk filling up or a crash halfway no longer leaves a cut-off file that pruning counts as a backup. Temp files a backup killed halfway left (an unencrypted snapshot among them) are removed by the next one once an hour old.
+
 - `veira server doctor` reports the free disk space where an SQLite database is, warning on the same rule as `veira attention` (under 2 GB or a twentieth free).
 
 - `veira doctor` says until when the server's HTTPS certificate is valid, and warns with under two weeks left (whoever terminates TLS: `-tls-domain` or a reverse proxy).
