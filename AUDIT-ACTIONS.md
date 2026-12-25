@@ -114,6 +114,8 @@ JSON or CSV, and the same entries go to a SIEM when one is set up
 | `user.session_ended` | One of someone's sessions ended from the sessions list |
 | `user.lock` | An admin locked an account |
 | `user.unlock` | An admin unlocked an account (also ending a lock for failed attempts) |
+| `user.inactive_policy` | An admin set after how many days without use an account is locked (`veira user inactive-days`); the days are in the outcome |
+| `user.disabled_inactive` | The server locked an account not used for the configured days (actor `system`); also sent to `account.security` webhooks |
 | `user.locked_out` | An account locked for an hour after 10 wrong passwords or codes in a row; also sent to `account.security` webhooks |
 | `user.totp.enroll` | An authenticator app set up (not yet confirmed) |
 | `user.totp.confirm` | An authenticator app confirmed with a code |
