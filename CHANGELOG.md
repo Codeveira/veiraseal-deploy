@@ -6,6 +6,7 @@ All notable changes to this deployment stack are documented here. See
 ## [Unreleased]
 
 ### Added
+- `veira attention` / `GET /v1/attention` and a box in the web UI settings: projects whose access review is over 90 days old, overdue secret rotations, and licence notices, in one list.
 - pgx v5.14.0.
 - Connected to VeiraHub v0.45 or newer, Veira Seal reports its own sign-in settings to the hub when they change, and hourly: required 2FA, idle logout, locking unused accounts, and the oldest of the projects' last access reviews. The hub shows them on its page. An older hub is left alone.
 - Web UI: Settings → Users has a sign-in policy section: require two-factor login, log out after minutes without use, lock accounts unused for days. Before, these were only in the CLI and API.
