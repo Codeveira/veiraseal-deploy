@@ -41,6 +41,15 @@ groups:
           summary: A current Veira Seal secret was found in code or a CI log
           description: "The leak check matched a current value. The audit log's leakcheck.query entries (outcome leak_detected) and the secret.leaked webhook say which secret: rotate it."
 
+      - alert: VeiraAccessReviewOverdue
+        # SOC 2 CC6 / ISO 27001 A.9 want access confirmed periodically; 90
+        # days here, change it to your policy. Nothing in Seal is blocked.
+        expr: time() - veira_access_review_last_timestamp_seconds > 90 * 86400
+        labels: {severity: warning}
+        annotations:
+          summary: "Access to {{ $labels.project }} hasn't been reviewed in 90 days"
+          description: "Run `veira access-review {{ $labels.project }}`, check who has access, then `veira access-review confirm {{ $labels.project }}`."
+
       - alert: VeiraSealed
         expr: veira_sealed == 1
         for: 5m
