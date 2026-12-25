@@ -6,6 +6,7 @@ All notable changes to this deployment stack are documented here. See
 ## [Unreleased]
 
 ### Added
+- The sign-in settings reported to VeiraHub include the machine token lifetime limit.
 - `veira token max-days [DAYS]` / `GET|PUT /v1/token-policy`: the longest a machine token made or rotated by hand may work ("never" included); tokens already made keep their expiry.
 - `veira attention` also lists machine tokens that still work but haven't been used for 90 days, with the command to revoke each.
 - `veira attention` also lists admins without a second factor.
