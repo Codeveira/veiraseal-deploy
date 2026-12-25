@@ -6,6 +6,7 @@ All notable changes to this deployment stack are documented here. See
 ## [Unreleased]
 
 ### Added
+- Metric `veira_leakcheck_queries_total{outcome}`: leak-check queries by clean, leak_detected and old_value_leaked.
 - The leak check reuses each key's HMAC index for a minute instead of decrypting the whole vault on every call.
 - Leak-check keys can be made, listed and revoked in the web UI too (Settings → Leak check, global admins).
 - MCP tools `secret_activity` (who read or wrote a secret), `unused_secrets` (keys nobody read lately) and `who_has_access` (members, roles, last access review; project-wide metadata tokens only).
