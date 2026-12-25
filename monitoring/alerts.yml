@@ -32,6 +32,15 @@ groups:
           summary: Veira Seal webhooks aren't being delivered
           description: "{{ $value | humanize }} deliveries failed or were dropped in the last hour. Each webhook's last error is on its page (and in `veira webhook list`)."
 
+      - alert: VeiraSecretLeaked
+        # Codeveira's secret scanning or VeiraForge's run logs found the
+        # current value of a secret (the leak check).
+        expr: increase(veira_leakcheck_queries_total{outcome="leak_detected"}[15m]) > 0
+        labels: {severity: critical}
+        annotations:
+          summary: A current Veira Seal secret was found in code or a CI log
+          description: "The leak check matched a current value. The audit log's leakcheck.query entries (outcome leak_detected) and the secret.leaked webhook say which secret: rotate it."
+
       - alert: VeiraSealed
         expr: veira_sealed == 1
         for: 5m
