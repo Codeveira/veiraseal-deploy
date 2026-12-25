@@ -6,6 +6,8 @@ All notable changes to this deployment stack are documented here. See
 ## [Unreleased]
 
 ### Added
+
+- `veira attention` (and Settings → Needs attention) lists a dynamic secret's credential that expired over 15 minutes ago but couldn't be dropped from its database, where it still works, with the `veira dynamic revoke` to retry.
 - Web UI: a global admin sees how many things `veira attention` lists next to Settings.
 - `veira attention` and `veira_attention_items{kind="pki"}`: a project's root or intermediate CA expiring within 30 days, or expired.
 - The sign-in settings reported to VeiraHub carry what `veira attention` lists, by kind; VeiraHub v0.59+ shows it.
