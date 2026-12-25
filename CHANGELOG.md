@@ -7,6 +7,8 @@ All notable changes to this deployment stack are documented here. See
 
 ### Added
 
+- Audit log anchor: after each daily check that passes, the server records an `audit.anchor` entry with the chain's newest entry and its hash, so SIEM forwarding holds the head even on a quiet day.
+
 - Needs attention: put an item off for 7 days (the web UI's button, `veira attention snooze KEY`, `POST /v1/attention/snooze`), so an accepted one doesn't hide new ones; it comes back after the week or at once if its text changes. Audited as `attention.snooze` / `attention.unsnooze`.
 
 - With VeiraHub v0.70+, the hub's saved baseline (What each tool should ask) applies wherever it's stricter than the settings here: two-factor login, idle logout, locking unused accounts, the machine token limit, the access review interval and the Have I Been Pwned check. Settings → Users shows what the hub sets.
