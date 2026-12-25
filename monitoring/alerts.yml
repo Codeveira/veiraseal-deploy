@@ -50,6 +50,16 @@ groups:
           summary: "Access to {{ $labels.project }} hasn't been reviewed in 90 days"
           description: "Run `veira access-review {{ $labels.project }}`, check who has access, then `veira access-review confirm {{ $labels.project }}`."
 
+      - alert: VeiraNeedsAttention
+        # What `veira attention` lists that the other alerts don't cover:
+        # machine tokens (unused, about to stop, over the limit), admins
+        # without a second factor, calls to VeiraHub failing.
+        expr: veira_attention_items{kind=~"token|two_factor|veirahub"} > 0
+        for: 6h
+        labels: {severity: info}
+        annotations:
+          summary: "Veira Seal: {{ $value }} {{ $labels.kind }} item(s) need attention"
+          description: "`veira attention` (or the box above the web UI's settings) lists them, each with the command that fixes it."
       - alert: VeiraSecretRotationOverdue
         # Secrets with a rotation policy (veira rotate-policy) past due. The
         # server also fires a secret.rotation_due webhook on each sweep.
