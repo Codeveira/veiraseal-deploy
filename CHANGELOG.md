@@ -7,6 +7,8 @@ All notable changes to this deployment stack are documented here. See
 
 ### Added
 
+- `/metrics` gets `veira_database_size_bytes`, and on Postgres `veira_database_table_size_bytes{table}` (the 8 largest).
+
 - With `-tls-domain`, `veira attention` points out an HTTPS certificate that hasn't been renewed (under 14 days left; Let's Encrypt renews 30 days ahead) or has expired. `/metrics` gets `veira_tls_certificate_expiry_timestamp_seconds{name}`, and the alert rules `VeiraTLSCertificateNotRenewed`.
 - Fixed (v0.1.186): only a changed SIEM destination clears the old failure; setting the same one again keeps it.
 - The server checks the audit log's hash chain and signatures daily on its own (a few minutes after start, then every 24 hours); one that doesn't check out is in `veira attention` (new kind `audit`), with metrics `veira_audit_check_ok` and `veira_audit_check_timestamp_seconds` and alert VeiraAuditLogTampered.
