@@ -1,6 +1,6 @@
 {
   "uid": "veiraseal-overview",
-  "title": "Veira Seal — Overview",
+  "title": "Veira Seal \u2014 Overview",
   "tags": [
     "veiraseal"
   ],
@@ -755,6 +755,47 @@
         {
           "expr": "increase(veira_webhook_deliveries_total[1h])",
           "legendFormat": "{{result}}",
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "drawStyle": "line",
+            "fillOpacity": 10,
+            "lineWidth": 1
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      }
+    },
+    {
+      "id": 16,
+      "type": "timeseries",
+      "title": "Leak-check queries / hour",
+      "gridPos": {
+        "h": 8,
+        "w": 24,
+        "x": 0,
+        "y": 37
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "veiraseal-prometheus"
+      },
+      "targets": [
+        {
+          "expr": "increase(veira_leakcheck_queries_total[1h])",
+          "legendFormat": "{{outcome}}",
           "refId": "A"
         }
       ],
