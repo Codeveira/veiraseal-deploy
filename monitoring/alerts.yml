@@ -85,6 +85,15 @@ groups:
         annotations:
           summary: "Veira Seal: {{ $value }} {{ $labels.kind }} item(s) need attention"
           description: "`veira attention` (or the box above the web UI's settings) lists them, each with the command that fixes it."
+      - alert: VeiraUnusualRead
+        # Someone read an environment or group they hadn't read in over 30
+        # days (audited as secret.unusual_read, listed for 7 days). Worth a
+        # look at once: a token used somewhere it never went may have leaked.
+        expr: veira_attention_items{kind="unusual_read"} > 0
+        labels: {severity: warning}
+        annotations:
+          summary: "Veira Seal: {{ $value }} unusual secret read(s) in the last 7 days"
+          description: "`veira attention` lists who read what; `veira audit` has the secret.unusual_read entries. If it wasn't meant to happen, revoke the token and rotate what it read."
       - alert: VeiraSecretRotationOverdue
         # Secrets with a rotation policy (veira rotate-policy) past due. The
         # server also fires a secret.rotation_due webhook on each sweep.

@@ -250,7 +250,8 @@ exposed at `:9090` for ad-hoc queries.
 
 `monitoring/alerts.yml` adds alert rules: the vault sealed for 5 minutes,
 a failed scheduled backup, a backup that fails its restore check, a failed
-mirror copy, and no successful backup for two backup intervals. They show
+mirror copy, no successful backup for two backup intervals, and an unusual
+secret read (someone reading an environment they hadn't in 30 days). They show
 at `:9090/alerts`. To have them e-mailed or sent to chat, add an
 Alertmanager (or set up Grafana alerting) — the stack doesn't include one.
 
