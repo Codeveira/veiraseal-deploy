@@ -285,6 +285,7 @@ JSON or CSV, and the same entries go to a SIEM when one is set up
 | `kerberos.configure` | Kerberos sign-in set up or changed |
 | `veirahub.connect` | The vault connected to VeiraHub |
 | `veirahub.disconnect` | The connection to VeiraHub removed |
+| `veirahub.signing_key_replaced` | VeiraHub replaced its configuration signing key and the vault pinned the new one, signed by the old (the object is the new key's fingerprint, first 16 hex) |
 | `veirahub.admin_key` | Whether VeiraHub may use an admin key here turned on or off |
 | `veirahub.person` | An account created or updated from VeiraHub's directory |
 | `veirahub.person.disable` | An account disabled because VeiraHub no longer lists the person |

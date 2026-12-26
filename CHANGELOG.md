@@ -7,6 +7,8 @@ All notable changes to this deployment stack are documented here. See
 
 ### Added
 
+- VeiraHub: when the hub replaces its configuration signing key, the vault pins the new one from the hub's handover (signed by the key pinned at connecting) at the next sync, without connecting again; one the pinned key didn't sign is refused. Audited as `veirahub.signing_key_replaced`.
+
 - Audit log anchor: after each daily check that passes, the server records an `audit.anchor` entry with the chain's newest entry and its hash, so SIEM forwarding holds the head even on a quiet day.
 
 - Needs attention: put an item off for 7 days (the web UI's button, `veira attention snooze KEY`, `POST /v1/attention/snooze`), so an accepted one doesn't hide new ones; it comes back after the week or at once if its text changes. Audited as `attention.snooze` / `attention.unsnooze`.
