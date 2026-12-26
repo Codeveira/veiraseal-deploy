@@ -23,6 +23,7 @@ JSON or CSV, and the same entries go to a SIEM when one is set up
 |---|---|
 | `secret.get` | A secret's value read (one key, or each key of a bulk read) |
 | `env.read` | A whole environment read at once (`veira run`, `export`, `.env` download) |
+| `secret.unusual_read` | Someone read an environment (PROJECT/ENV) or a group (`group NAME`) they hadn't read in over 30 days (actor: who read; AppRole and CI OIDC tokens count as their role). Also sent to `secret.unusual_read` webhooks and listed under Needs attention for 7 days |
 | `secret.set` | A secret written or changed |
 | `secret.delete` | A secret deleted (it stays in history) |
 | `secret.harddelete.request` | A request to erase a secret and its history for good, waiting for a second admin |

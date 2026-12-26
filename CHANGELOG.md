@@ -6,6 +6,7 @@ All notable changes to this deployment stack are documented here. See
 ## [Unreleased]
 
 ### Added
+- Unusual reads (v0.1.195): a person or token reading an environment or group it hadn't read in over 30 days is audited (`secret.unusual_read`), sent to webhooks subscribed to that event and listed under `veira attention` for 7 days. AppRole and CI OIDC tokens count as their role, a new reader learns for a day, and the first check after the upgrade learns the last 30 days from the audit log.
 
 - VeiraHub: when the hub replaces its configuration signing key, the vault pins the new one from the hub's handover (signed by the key pinned at connecting) at the next sync, without connecting again; one the pinned key didn't sign is refused. Audited as `veirahub.signing_key_replaced`.
 
