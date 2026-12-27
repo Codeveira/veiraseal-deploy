@@ -6,6 +6,7 @@ All notable changes to this deployment stack are documented here. See
 ## [Unreleased]
 
 ### Security
+- `nginx.conf.example` sets TLS 1.2 ciphers with forward secrecy only (Mozilla's "intermediate" set). nginx's default still allows RSA key exchange, where whoever later gets the certificate's key decrypts recorded traffic: worth copying into an existing proxy config.
 - Responses carry `Cross-Origin-Opener-Policy: same-origin`: a site the web UI links to, or that opened it, gets no handle on its window (no swapping the tab for a look-alike login page).
 - Compose: the vault container runs with a read-only root filesystem (`read_only: true`, `/tmp` in memory). It writes only to `/data`, so whatever got into it can't change its own binary or leave files elsewhere.
 - Password checks no longer pile up in memory. Each Argon2 hash takes 64 MiB, and the login limit is per address, so logins from many addresses at once could add up until the vault was killed for lack of memory. Now at most one hash per CPU runs at a time (two at least), and the rest wait their turn.
