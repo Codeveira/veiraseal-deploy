@@ -6,6 +6,7 @@ All notable changes to this deployment stack are documented here. See
 ## [Unreleased]
 
 ### Security
+- docker-compose.yml: `veira` and `veira-init` run with `no-new-privileges` and every capability dropped (the image is a non-root static binary that needs none).
 - `/metrics` answered anyone. It names projects (per-project series) and counts users without a second factor. New `VEIRA_METRICS_TOKEN` (`-metrics-token`, 16+ characters): with it set, `/metrics` answers only `Authorization: Bearer <token>`. Without it, nothing changes (existing scrapes keep working) and the server logs a warning at startup. The monitoring stack shows where to put the token for Prometheus.
 - Kerberos login with no accepted realm set took a ticket from any realm the KDC trusts, so in a forest or a domain with a trust, whoever runs the other domain could make an "alice" there and log in as this directory's alice. Empty now means the keytab's own realm. To let in more, list them (`-accepted-realm CORP.EXAMPLE,CHILD.CORP.EXAMPLE`).
 - A CI/OIDC trust rule for your own issuer (a self-hosted GitLab, VeiraForge, a cluster) counted `ref=refs/heads/main` as pinning the source. Such an issuer serves many projects too, so a rule naming only a branch or environment let every project on it in. Generic claims (`ref`, `environment`, `sha`, run and pipeline IDs and the like) no longer count: a rule needs a claim on whose job it is (`project_path`, `project_id`, `sub`, …). Existing rules like that are listed under Needs attention.
