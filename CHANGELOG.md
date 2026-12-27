@@ -6,6 +6,7 @@ All notable changes to this deployment stack are documented here. See
 ## [Unreleased]
 
 ### Security
+- Password checks no longer pile up in memory. Each Argon2 hash takes 64 MiB, and the login limit is per address, so logins from many addresses at once could add up until the vault was killed for lack of memory. Now at most one hash per CPU runs at a time (two at least), and the rest wait their turn.
 - `.env.example` and the README explain what an empty `VEIRA_TRUST_PROXY` costs behind the local proxy: everyone shares the proxy's address and its limit of 10 logins a minute, so one client can hold up everybody's logins. Set it to 1 when the proxy is the only way in (the compose file publishes 8200 on 127.0.0.1 only).
 - docker-compose.monitoring.yml: Prometheus and Grafana listen on 127.0.0.1 only (`MONITORING_BIND` to change it). Prometheus has no login, so on every interface it handed anyone the metrics `VEIRA_METRICS_TOKEN` keeps private.
 - docker-compose.yml: `veira` and `veira-init` run with `no-new-privileges` and every capability dropped (the image is a non-root static binary that needs none).
