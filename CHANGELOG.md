@@ -6,7 +6,7 @@ All notable changes to this deployment stack are documented here. See
 ## [Unreleased]
 
 ### Security
-- Sync connectors (GitHub, GitLab, Gitea, Jenkins, Vercel, Heroku, Kubernetes, VeiraForge, AWS, Azure) no longer follow a redirect to another host or from https to http. Go's HTTP client carried GitLab's token header to any host and, on a 307/308, re-sent the request body with the secret values to wherever the redirect pointed; such a sync now fails asking for the connector's address to be updated. Redirects on the same host still work.
+- Sync connectors (GitHub, GitLab, Gitea, Jenkins, Vercel, Heroku, Kubernetes, VeiraForge, AWS, Azure) no longer follow a redirect to another host or from https to http. Go's HTTP client carried GitLab's token header to any host and, on a 307/308, re-sent the request body with the secret values to wherever the redirect pointed; such a sync now fails asking for the new address. Redirects on the same host (also from http to https) still work, and the `veira` CLI follows the same rule for its own server.
 - `veira push -prune` no longer sends a name the target wouldn't take: the list of what was pushed lives on the server, where anyone who may write the environment can add to it, so a name with a `/` or `..` could have made a prune reach another API path with the pusher's GitHub token. Such names are reported and skipped, and the GitHub connector escapes the owner, repository and secret name in its paths.
 
 ### Added
