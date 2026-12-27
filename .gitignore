@@ -11,3 +11,4 @@
 # flock target for backup.sh/upgrade.sh's concurrent-invocation guard --
 # just an empty lock handle, never has meaningful content.
 /deploy.lock
+monitoring/metrics-token
