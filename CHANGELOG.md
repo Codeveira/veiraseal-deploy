@@ -6,6 +6,7 @@ All notable changes to this deployment stack are documented here. See
 ## [Unreleased]
 
 ### Security
+- docker-compose.monitoring.yml: Prometheus and Grafana listen on 127.0.0.1 only (`MONITORING_BIND` to change it). Prometheus has no login, so on every interface it handed anyone the metrics `VEIRA_METRICS_TOKEN` keeps private.
 - docker-compose.yml: `veira` and `veira-init` run with `no-new-privileges` and every capability dropped (the image is a non-root static binary that needs none).
 - `/metrics` answered anyone. It names projects (per-project series) and counts users without a second factor. New `VEIRA_METRICS_TOKEN` (`-metrics-token`, 16+ characters): with it set, `/metrics` answers only `Authorization: Bearer <token>`. Without it, nothing changes (existing scrapes keep working) and the server logs a warning at startup. The monitoring stack shows where to put the token for Prometheus.
 - Kerberos login with no accepted realm set took a ticket from any realm the KDC trusts, so in a forest or a domain with a trust, whoever runs the other domain could make an "alice" there and log in as this directory's alice. Empty now means the keytab's own realm. To let in more, list them (`-accepted-realm CORP.EXAMPLE,CHILD.CORP.EXAMPLE`).

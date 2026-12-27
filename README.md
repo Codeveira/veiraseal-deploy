@@ -246,7 +246,11 @@ datasource or import step. It covers vault seal state, user/project counts,
 licence info, HTTP request/auth-failure/rate-limit rates and, when
 scheduled backups are on (`VEIRA_BACKUP_DIR`), whether the latest backup,
 its restore check and its mirror copy succeeded. Prometheus itself is
-exposed at `:9090` for ad-hoc queries.
+at `:9090` for ad-hoc queries. Both listen on 127.0.0.1 only (Prometheus
+has no login, and would hand anyone the metrics the metrics token keeps
+private): reach them over an SSH tunnel (`ssh -L 3001:localhost:3001
+host`) or a proxy with authentication, or set `MONITORING_BIND=0.0.0.0`
+in `.env` if the host's firewall already keeps them private.
 
 `monitoring/alerts.yml` adds alert rules: the vault sealed for 5 minutes,
 a failed scheduled backup, a backup that fails its restore check, a failed
