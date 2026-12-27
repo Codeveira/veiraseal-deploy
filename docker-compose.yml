@@ -14,6 +14,11 @@ services:
   # error (init refuses to overwrite an existing vault).
   veira-init:
     image: ghcr.io/codeveira/veiraseal:${IMAGE_TAG:-latest}
+    # A non-root static binary: no capabilities, no way to more privilege.
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
     build: ../veiraseal
     profiles: ["init"]
     environment:
@@ -25,6 +30,11 @@ services:
 
   veira:
     image: ghcr.io/codeveira/veiraseal:${IMAGE_TAG:-latest}
+    # A non-root static binary: no capabilities, no way to more privilege.
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
     build: ../veiraseal
     restart: unless-stopped
     environment:
