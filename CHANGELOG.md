@@ -14,7 +14,7 @@ All notable changes to this deployment stack are documented here. See
 - `veira user breached-passwords [on|off]`: the breached-password check from the CLI, as the other sign-in settings already were.
 
 ### Fixed
-- `veira login` asking again for a two-factor code after a wrong one gave up after 5 tries as meant only in the LDAP/SSO logins: the password login's counter ran backwards and never stopped. A code from `VEIRA_TOTP_CODE` that's refused is no longer sent again and again (until the account locked) in any of them.
+- `veira login` asking again for a two-factor code after a wrong one gave up after 5 tries as meant only in the LDAP, Kerberos and SSH-key logins: the password login's counter ran backwards and never stopped. A code from `VEIRA_TOTP_CODE` that's refused is no longer sent again and again (until the account locked) in any of them.
 - Live streams no longer break off after a minute: the server's 60-second write timeout ended every one of them, so `veira audit stream` stopped and `veira agent -stream` kept reconnecting. `GET /v1/audit/stream` and `.../secrets/stream` now last as long as the client reads them.
 - `veira login` (and the other ways of logging in from the CLI) makes the stored token file readable by its owner only even when one already existed with wider permissions.
 - The rsync backup mirror refuses a destination whose host or path starts with "-" (ssh would take it as an option) and ends rsync's options with "--".
