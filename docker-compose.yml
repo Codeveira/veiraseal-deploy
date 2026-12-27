@@ -20,6 +20,7 @@ services:
     cap_drop:
       - ALL
     build: ../veiraseal
+    read_only: true
     profiles: ["init"]
     environment:
       VEIRA_ADMIN_PASSWORD: ${VEIRA_ADMIN_PASSWORD}
@@ -36,6 +37,11 @@ services:
     cap_drop:
       - ALL
     build: ../veiraseal
+    # Writes only to /data: a root filesystem it can't change; /tmp in
+    # memory, executable for the plugins it unpacks there.
+    read_only: true
+    tmpfs:
+      - /tmp:exec
     restart: unless-stopped
     environment:
       VEIRA_DB: /data/veira.db
