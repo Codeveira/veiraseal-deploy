@@ -6,6 +6,7 @@ All notable changes to this deployment stack are documented here. See
 ## [Unreleased]
 
 ### Security
+- Generated values have upper limits: at most 4096 characters, and RSA keys at most 8192 bits. A schema's generated keys are made on the server, where a huge length could take its memory or keep a CPU busy for hours.
 - A `config.tpl` template rendered by the server (`render/template`, `veira pull -template`) could be written to run without end or fill the server's memory (`{{range 1000000000}}`, templates calling templates), by anyone allowed to read the secrets. `range`, `define` and `template` are now refused (a config file has nothing to loop over) and the output is capped at 8 MiB.
 - A failed webhook or SIEM delivery no longer shows its URL in the error ("send a test event", the webhook's last result, the server log): a Slack-style webhook keeps its token in the path.
 - Sync connectors (GitHub, GitLab, Gitea, Jenkins, Vercel, Heroku, Kubernetes, VeiraForge, AWS, Azure) no longer follow a redirect to another host or from https to http. Go's HTTP client carried GitLab's token header to any host and, on a 307/308, re-sent the request body with the secret values to wherever the redirect pointed; such a sync now fails asking for the new address. Redirects on the same host (also from http to https) still work, and the `veira` CLI follows the same rule for its own server.
