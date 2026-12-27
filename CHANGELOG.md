@@ -12,6 +12,7 @@ All notable changes to this deployment stack are documented here. See
 - `veira user breached-passwords [on|off]`: the breached-password check from the CLI, as the other sign-in settings already were.
 
 ### Fixed
+- The rsync backup mirror refuses a destination whose host or path starts with "-" (ssh would take it as an option) and ends rsync's options with "--".
 - `veira token max-days`, `veira user inactive-days`, `veira user idle-logout` and `veira 2fa require` show what applies, VeiraHub's stricter baseline included (they showed only the setting here, so could say "no limit" while the hub set one).
 
 ### Added
