@@ -6,6 +6,7 @@ All notable changes to this deployment stack are documented here. See
 ## [Unreleased]
 
 ### Security
+- Four-eyes could be passed by one person: a change requested as yourself could be approved with a write token you had made, and a change made through your token could be approved by you. Change requests are now approved or rejected only by a logged-in person who is neither the requester nor the maker of the token the request came from.
 - Generated values have upper limits: at most 4096 characters, and RSA keys at most 8192 bits. A schema's generated keys are made on the server, where a huge length could take its memory or keep a CPU busy for hours.
 - A `config.tpl` template rendered by the server (`render/template`, `veira pull -template`) could be written to run without end or fill the server's memory (`{{range 1000000000}}`, templates calling templates), by anyone allowed to read the secrets. `range`, `define` and `template` are now refused (a config file has nothing to loop over) and the output is capped at 8 MiB. Functions that make strings (`printf`, `print`, `html`, `js`, `urlquery`, `base64`, `urlencode`, `dsn`) are capped the same way, so nesting them (`urlquery (urlquery ...)`) or a huge `printf` width can't build gigabytes before anything is written. `printf` widths taken from an argument (`%*d`) are refused.
 - A failed webhook or SIEM delivery no longer shows its URL in the error ("send a test event", the webhook's last result, the server log): a Slack-style webhook keeps its token in the path.
