@@ -54,7 +54,8 @@ services:
     volumes:
       - ./data:/data
     # Bind to loopback only when a reverse proxy (nginx.conf.example) is
-    # doing TLS termination in front; expose "8200:8200" directly otherwise.
+    # doing TLS termination in front (then set VEIRA_TRUST_PROXY=1); expose
+    # "8200:8200" directly otherwise (and leave VEIRA_TRUST_PROXY empty).
     ports:
       - "127.0.0.1:8200:8200"
     # The image already declares its own HEALTHCHECK (CMD /veira healthcheck)

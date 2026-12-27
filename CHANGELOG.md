@@ -6,7 +6,7 @@ All notable changes to this deployment stack are documented here. See
 ## [Unreleased]
 
 ### Security
-- `.env.example`: `VEIRA_TRUST_PROXY=1` and `VEIRA_TRUST_PROXY_HOPS=1` for new installs. The compose file publishes the server on 127.0.0.1 only, so the local proxy is the sole way in; without it every user shared the proxy's address and its limit of 10 logins a minute, and one client could hold up everybody's logins. Existing installs: set both in `.env` if your proxy is the only way in.
+- `.env.example` and the README explain what an empty `VEIRA_TRUST_PROXY` costs behind the local proxy: everyone shares the proxy's address and its limit of 10 logins a minute, so one client can hold up everybody's logins. Set it to 1 when the proxy is the only way in (the compose file publishes 8200 on 127.0.0.1 only).
 - docker-compose.monitoring.yml: Prometheus and Grafana listen on 127.0.0.1 only (`MONITORING_BIND` to change it). Prometheus has no login, so on every interface it handed anyone the metrics `VEIRA_METRICS_TOKEN` keeps private.
 - docker-compose.yml: `veira` and `veira-init` run with `no-new-privileges` and every capability dropped (the image is a non-root static binary that needs none).
 - `/metrics` answered anyone. It names projects (per-project series) and counts users without a second factor. New `VEIRA_METRICS_TOKEN` (`-metrics-token`, 16+ characters): with it set, `/metrics` answers only `Authorization: Bearer <token>`. Without it, nothing changes (existing scrapes keep working) and the server logs a warning at startup. The monitoring stack shows where to put the token for Prometheus.

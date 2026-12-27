@@ -269,12 +269,13 @@ Unlike a typical scraped app, no token or credential file is needed:
   into `.env` beyond the one-time init step above — `.env` is read by
   `docker compose` on every command and is easy to accidentally commit or
   log. The admin password in `.env` is only read once, by `veira-init`.
-- `.env.example` sets `VEIRA_TRUST_PROXY=1`, right while the compose file
-  publishes 8200 on 127.0.0.1 only and the nginx (or equivalent) on this
-  host is the sole path to it. Publish 8200 elsewhere and empty it: a
-  client could otherwise spoof its own IP in the audit log and dodge the
-  rate limiter via `X-Forwarded-For`. Left empty behind a proxy, everyone
-  shares the proxy's address and its limit of 10 logins a minute.
+- Set `VEIRA_TRUST_PROXY=1` in `.env` when the nginx (or equivalent) on
+  this host is the sole path to the container, as with the compose file's
+  127.0.0.1-only port. Left empty behind a proxy, everyone shares the
+  proxy's address and its limit of 10 logins a minute. Never with 8200
+  published elsewhere: a client could then spoof its own IP in the audit
+  log, past a token's allowed networks and the rate limiter, via
+  `X-Forwarded-For`.
 - Every audit log action, with when it's recorded, is in
   [AUDIT-ACTIONS.md](AUDIT-ACTIONS.md), for SIEM rules and reviews.
 - The container ships as a distroless, non-root, shell-less image on
