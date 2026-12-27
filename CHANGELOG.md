@@ -8,6 +8,9 @@ All notable changes to this deployment stack are documented here. See
 ### Security
 - `veira push -prune` no longer sends a name the target wouldn't take: the list of what was pushed lives on the server, where anyone who may write the environment can add to it, so a name with a `/` or `..` could have made a prune reach another API path with the pusher's GitHub token. Such names are reported and skipped, and the GitHub connector escapes the owner, repository and secret name in its paths.
 
+### Added
+- `veira user breached-passwords [on|off]`: the breached-password check from the CLI, as the other sign-in settings already were.
+
 ### Fixed
 - `veira token max-days`, `veira user inactive-days`, `veira user idle-logout` and `veira 2fa require` show what applies, VeiraHub's stricter baseline included (they showed only the setting here, so could say "no limit" while the hub set one).
 
