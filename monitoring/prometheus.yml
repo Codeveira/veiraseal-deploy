@@ -6,15 +6,14 @@ rule_files:
   - /etc/prometheus/alerts.yml
 
 scrape_configs:
-  # /metrics is gated by licence tier (Extended+). It names projects and
-  # counts users without a second factor, so set VEIRA_METRICS_TOKEN in
-  # .env, put the same value in monitoring/metrics-token (one line), and
-  # uncomment the authorization block below. Without a token set on the
-  # server, the plain scrape works as before.
+  # /metrics is gated by licence tier (Extended+) and VEIRA_METRICS_TOKEN
+  # (it names projects and counts users without a second factor; without
+  # a token set the server keeps it off): put the same value as in .env in
+  # monitoring/metrics-token, one line.
   - job_name: veira
     metrics_path: /metrics
     scheme: http
-    # authorization:
-    #   credentials_file: /etc/prometheus/metrics-token
+    authorization:
+      credentials_file: /etc/prometheus/metrics-token
     static_configs:
       - targets: ['veira:8200']
