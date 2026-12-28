@@ -1,7 +1,7 @@
 SHELL := /bin/bash
 .DEFAULT_GOAL := help
 
-.PHONY: help check init reset-password up down restart logs ps build-image backup restore deploy upgrade clean monitoring-up monitoring-down
+.PHONY: help check init reset-password up down restart logs ps build-image backup restore deploy upgrade clean monitoring-up monitoring-down doctor
 
 help: ## Show this help
 	@grep -E '^[a-zA-Z_-]+:.*## ' $(MAKEFILE_LIST) | sort | awk 'BEGIN{FS=":.*## "}{printf "  %-14s %s\n", $$1, $$2}'
@@ -36,6 +36,9 @@ restart: down up ## Restart the veira service
 
 logs: ## Follow the veira service logs
 	docker compose logs -f veira
+
+doctor: ## Offline checks of the running vault: database, key, encryption, disk, licence, database role (changes nothing)
+	docker compose exec -T veira /veira server doctor
 
 ps: ## Show container + health status
 	docker compose ps

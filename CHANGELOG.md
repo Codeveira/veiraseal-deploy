@@ -5,6 +5,9 @@ All notable changes to this deployment stack are documented here. See
 
 ## [Unreleased]
 
+### Added
+- `make doctor` runs `veira server doctor` in the running container.
+
 ### Security
 - SIEM forwarding to an HTTP collector, and OIDC discovery and key fetches (CI trust rules, SSO), refuse link-local addresses (the cloud metadata service), as webhooks already did.
 - On Postgres, `veira attention` (and the web UI's settings) and `veira server doctor` say when the vault connects as a superuser.
