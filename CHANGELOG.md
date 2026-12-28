@@ -6,6 +6,7 @@ All notable changes to this deployment stack are documented here. See
 ## [Unreleased]
 
 ### Security
+- `veira run` also refuses, unless `-allow-env` names them, variables that load or run code before the command: `GCONV_PATH`, `OPENSSL_CONF`, `GLIBC_TUNABLES`, `DOTNET_STARTUP_HOOKS`, the CLR profiler ones, `LUA_INIT`, `PHPRC`, `PHP_INI_SCAN_DIR`, `GIT_CONFIG*`, `GIT_EXTERNAL_DIFF` and other git helpers, `SHELLOPTS`/`PS4`, `ZDOTDIR`, `NODE_PATH`, `PERL5DB`, `PYTHONBREAKPOINT`, `SSH_ASKPASS`.
 - **Breaking, as announced in v0.1.196:** `/metrics` is off unless `VEIRA_METRICS_TOKEN` is set (it answers `404`); with it, scrape with `Authorization: Bearer <token>`. The monitoring overlay now reads the token from `monitoring/metrics-token`.
 - PKI: a CA can be limited to domains (`veira pki domains set`, `PUT .../pki/ca/allowed-domains`, `.../intermediates/{ca}/allowed-domains`): issue and sign under it then refuse other names and IP addresses. `-domains` / `permitted_domains` on creating a CA also writes them into its certificate as critical name constraints, kept on renew and rotate. CAs without a list issue for any name, as before.
 - Coming in the next version: with no `VEIRA_METRICS_TOKEN` (`-metrics-token`) set, `/metrics` will be off, as in VeiraForge and VeiraHub, instead of answering anyone with project names and user counts. Set a token now and give it to your Prometheus scrape (`authorization: credentials: ...`) to keep metrics working.
