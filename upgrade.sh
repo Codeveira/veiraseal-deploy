@@ -31,7 +31,7 @@ fi
 
 # Since v0.1.197 /metrics is off without VEIRA_METRICS_TOKEN, and the
 # monitoring overlay reads the token from monitoring/metrics-token.
-if docker ps --format '{{.Names}}' 2>/dev/null | grep -q prometheus; then
+if grep -q prometheus <<<"$(docker ps --format '{{.Names}}' 2>/dev/null || true)"; then
     if ! grep -qE '^VEIRA_METRICS_TOKEN=.{16,}' .env 2>/dev/null; then
         echo "warning: the monitoring stack is running but .env has no VEIRA_METRICS_TOKEN (16+ characters): from v0.1.197 /metrics answers 404 without one. Set it (openssl rand -hex 32) and put the same value in monitoring/metrics-token." >&2
     elif [ ! -f monitoring/metrics-token ]; then
