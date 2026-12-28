@@ -6,6 +6,7 @@ All notable changes to this deployment stack are documented here. See
 ## [Unreleased]
 
 ### Security
+- SIEM forwarding to an HTTP collector refuses link-local addresses (the cloud metadata service), as webhooks already did.
 - On Postgres, `veira attention` (and the web UI's settings) and `veira server doctor` say when the vault connects as a superuser.
 - `veira run` also refuses, unless `-allow-env` names them, variables that load or run code before the command: `GCONV_PATH`, `OPENSSL_CONF`, `GLIBC_TUNABLES`, `DOTNET_STARTUP_HOOKS`, the CLR profiler ones, `LUA_INIT`, `PHPRC`, `PHP_INI_SCAN_DIR`, `GIT_CONFIG*`, `GIT_EXTERNAL_DIFF` and other git helpers, `SHELLOPTS`/`PS4`, `ZDOTDIR`, `NODE_PATH`, `PERL5DB`, `PYTHONBREAKPOINT`, `SSH_ASKPASS`.
 - **Breaking, as announced in v0.1.196:** `/metrics` is off unless `VEIRA_METRICS_TOKEN` is set (it answers `404`); with it, scrape with `Authorization: Bearer <token>`. The monitoring overlay now reads the token from `monitoring/metrics-token`.
