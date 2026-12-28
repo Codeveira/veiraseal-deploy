@@ -9,6 +9,7 @@ All notable changes to this deployment stack are documented here. See
 - `make doctor` runs `veira server doctor` in the running container.
 
 ### Security
+- Webhooks, SIEM forwarding and OIDC fetches also refuse Alibaba Cloud's metadata address, 100.100.100.200 (not link-local, so not caught before).
 - SIEM forwarding to an HTTP collector, and OIDC discovery and key fetches (CI trust rules, SSO), refuse link-local addresses (the cloud metadata service), as webhooks already did.
 - On Postgres, `veira attention` (and the web UI's settings) and `veira server doctor` say when the vault connects as a superuser.
 - `veira run` also refuses, unless `-allow-env` names them, variables that load or run code before the command: `GCONV_PATH`, `OPENSSL_CONF`, `GLIBC_TUNABLES`, `DOTNET_STARTUP_HOOKS`, the CLR profiler ones, `LUA_INIT`, `PHPRC`, `PHP_INI_SCAN_DIR`, `GIT_CONFIG*`, `GIT_EXTERNAL_DIFF` and other git helpers, `SHELLOPTS`/`PS4`, `ZDOTDIR`, `NODE_PATH`, `PERL5DB`, `PYTHONBREAKPOINT`, `SSH_ASKPASS`.
