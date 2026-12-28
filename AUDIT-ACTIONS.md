@@ -222,6 +222,7 @@ JSON or CSV, and the same entries go to a SIEM when one is set up
 | `pki.intermediate.get` | An intermediate CA read |
 | `pki.intermediate.list` | Intermediate CAs listed |
 | `pki.intermediate.delete` | An intermediate CA deleted |
+| `pki.allowed_domains.set` | The domains a CA issues for set or cleared |
 | `pki.issue` | A certificate issued with a new key |
 | `pki.sign` | A certificate signing request signed |
 | `pki.revoke` | A certificate revoked |
