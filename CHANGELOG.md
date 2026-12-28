@@ -6,6 +6,7 @@ All notable changes to this deployment stack are documented here. See
 ## [Unreleased]
 
 ### Security
+- `veira run` warns when the environment sets a variable that changes what a program runs before its own code (`LD_PRELOAD`, `BASH_ENV`, `PATH`, `NODE_OPTIONS`, `PYTHONPATH`, `JAVA_TOOL_OPTIONS` and the like): whoever can write an environment could otherwise run code on the machine of everyone who runs a command with it. Only a warning; the variable is still passed on.
 - `nginx.conf.example` sets TLS 1.2 ciphers with forward secrecy only (Mozilla's "intermediate" set). nginx's default still allows RSA key exchange, where whoever later gets the certificate's key decrypts recorded traffic: worth copying into an existing proxy config.
 - Responses carry `Cross-Origin-Opener-Policy: same-origin`: a site the web UI links to, or that opened it, gets no handle on its window (no swapping the tab for a look-alike login page).
 - Compose: the vault container runs with a read-only root filesystem (`read_only: true`, `/tmp` in memory). It writes only to `/data`, so whatever got into it can't change its own binary or leave files elsewhere.
