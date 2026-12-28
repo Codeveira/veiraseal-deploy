@@ -235,8 +235,10 @@ file:
 docker compose -f docker-compose.yml -f docker-compose.monitoring.yml up -d
 ```
 
-One-time setup: set `GRAFANA_ADMIN_PASSWORD` in `.env`, and make sure your
-licence is Extended tier or higher — `/metrics` is a paid feature (see
+One-time setup: set `GRAFANA_ADMIN_PASSWORD` and `VEIRA_METRICS_TOKEN`
+(`openssl rand -hex 32`) in `.env`, put the same token on one line in
+`monitoring/metrics-token` (since v0.1.197 `/metrics` is off without one),
+and make sure your licence is Extended tier or higher — `/metrics` is a paid feature (see
 `../veiraseal/docs/api.md`'s Metrics section); on Free/Standard the scrape
 just gets a `403` and every panel stays empty.
 
@@ -259,9 +261,11 @@ secret read (someone reading an environment they hadn't in 30 days). They show
 at `:9090/alerts`. To have them e-mailed or sent to chat, add an
 Alertmanager (or set up Grafana alerting) — the stack doesn't include one.
 
-Unlike a typical scraped app, no token or credential file is needed:
-`/metrics` is gated by the licence check alone, so the plain
-`monitoring/prometheus.yml` scrape config just works.
+`/metrics` names projects and counts users without a second factor, so
+it answers only with the token: `monitoring/prometheus.yml` sends it from
+`monitoring/metrics-token` (git-ignored). A missing or wrong token gets a
+`401` and empty panels; a server without `VEIRA_METRICS_TOKEN` answers
+`404`.
 
 ## Security notes
 
