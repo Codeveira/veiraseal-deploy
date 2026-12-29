@@ -39,6 +39,11 @@ logs: ## Follow the veira service logs
 	docker compose logs -f veira
 
 doctor: ## Offline checks of the running vault: database, key, encryption, disk, licence, database role (changes nothing)
+	@# On the host: json-file, Docker's default, keeps every log line
+	@# unless told a size, and the logs then fill the disk.
+	@if [ "$$(docker info --format '{{.LoggingDriver}}' 2>/dev/null)" = json-file ] && ! grep -qs '"max-size"' /etc/docker/daemon.json "$${XDG_CONFIG_HOME:-$$HOME/.config}/docker/daemon.json"; then \
+		echo '[WARN] Docker keeps container logs without a size limit: put {"log-opts": {"max-size": "10m", "max-file": "5"}} in /etc/docker/daemon.json and restart Docker'; \
+	fi
 	docker compose exec -T veira /veira server doctor
 
 ps: ## Show container + health status
