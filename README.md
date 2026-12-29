@@ -21,7 +21,7 @@ daemon required, just the CLI.
 ## Quick start
 
 ```sh
-cp .env.example .env
+cp .env.example .env && chmod 600 .env   # it holds passwords and keys
 $EDITOR .env   # set VEIRA_ADMIN_PASSWORD
 
 make init      # creates the vault, prints the recovery key ONCE — save it offline

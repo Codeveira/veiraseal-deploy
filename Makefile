@@ -44,6 +44,8 @@ doctor: ## Offline checks of the running vault: database, key, encryption, disk,
 	@if [ "$$(docker info --format '{{.LoggingDriver}}' 2>/dev/null)" = json-file ] && ! grep -qs '"max-size"' /etc/docker/daemon.json "$${XDG_CONFIG_HOME:-$$HOME/.config}/docker/daemon.json"; then \
 		echo '[WARN] Docker keeps container logs without a size limit: put {"log-opts": {"max-size": "10m", "max-file": "5"}} in /etc/docker/daemon.json and restart Docker'; \
 	fi
+	@case "$$(stat -c %a .env 2>/dev/null)" in *[0-7][1-7] | *[1-7][0-7]) \
+		echo '[WARN] .env can be read by other users of this host (it holds the admin password and keys): chmod 600 .env';; esac
 	@# The compose file publishes 8200 on 127.0.0.1 only, so the proxy is
 	@# the one way in; untrusted, it is everyone's address and rate limit.
 	@v=$$(sed -n 's/^VEIRA_TRUST_PROXY=//p' .env 2>/dev/null | tail -n 1 | tr -d '[:space:]"' | tr '[:upper:]' '[:lower:]'); \
