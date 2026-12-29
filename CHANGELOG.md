@@ -10,6 +10,7 @@ All notable changes to this deployment stack are documented here. See
 - `make doctor` runs `veira server doctor` in the running container.
 
 ### Security
+- After 30 failed bearer tokens in 5 minutes from one address (its /64 for IPv6), the API answers 429 until the window ends. A good token is never counted.
 - `make init` (and any new password) refuses the placeholders the examples ship, such as `.env.example`'s `VEIRA_ADMIN_PASSWORD=change-me-before-first-run`: left in place, it made an admin anyone who read the example could sign in as.
 - Boolean `VEIRA_*` settings read `0`, `false`, `no` and `off` as off. Before, any non-empty value meant on, so `VEIRA_TRUST_PROXY=false` trusted X-Forwarded-For (letting a client set its own address past rate limits and a token's allowed networks) and `VEIRA_DEV=0` started the server with the insecure dev key.
 - The per-address limits (logins, unseal, share links, public PKI) count an IPv6 address by its /64, so taking a fresh address of one's /64 for every try no longer gives a fresh allowance; and a limiter full of addresses within its window starts over instead of growing without bound.
