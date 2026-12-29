@@ -27,7 +27,7 @@ $EDITOR .env   # set VEIRA_ADMIN_PASSWORD
 make init      # creates the vault, prints the recovery key ONCE — save it offline
 make up        # starts the server on 127.0.0.1:8200
 make ps        # check it's healthy
-make doctor    # offline checks: database, key, disk, licence (changes nothing)
+make doctor    # offline checks: database, key, disk, licence, backups, proxy trust, Docker log size (changes nothing)
 ```
 
 Without `make`, the same three steps are:
