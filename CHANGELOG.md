@@ -6,6 +6,7 @@ All notable changes to this deployment stack are documented here. See
 ## [Unreleased]
 
 ### Added
+- Dynamic secrets: Cassandra connections can use TLS (`cassandra://...?tls=true`, `&insecure=true` for a self-signed node), and `veira attention` lists a role whose connection to another machine is unencrypted (MySQL without `tls=true`, MongoDB without `tls=true`, Postgres `sslmode=disable`, Elasticsearch `scheme=http`, Cassandra without `tls=true`) or skips the certificate check.
 - `veira attention` lists a Postgres database on another machine reached without TLS (not a compose `postgres`/`db` service or localhost).
 - New installs back up on a schedule: `.env.example` now sets `VEIRA_BACKUP_DIR=/data/backups` (daily, 7 kept). An existing `.env` without it is unchanged; add the line to turn it on.
 - `veira attention` lists VeiraHub reached over plain http to another machine (the vault's hub token would cross the network unencrypted).
