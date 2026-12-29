@@ -10,6 +10,7 @@ All notable changes to this deployment stack are documented here. See
 - `make doctor` runs `veira server doctor` in the running container.
 
 ### Security
+- Boolean `VEIRA_*` settings read `0`, `false`, `no` and `off` as off. Before, any non-empty value meant on, so `VEIRA_TRUST_PROXY=false` trusted X-Forwarded-For (letting a client set its own address past rate limits and a token's allowed networks) and `VEIRA_DEV=0` started the server with the insecure dev key.
 - The per-address limits (logins, unseal, share links, public PKI) count an IPv6 address by its /64, so taking a fresh address of one's /64 for every try no longer gives a fresh allowance; and a limiter full of addresses within its window starts over instead of growing without bound.
 - Webhooks, SIEM forwarding and OIDC fetches also refuse Alibaba Cloud's metadata address, 100.100.100.200 (not link-local, so not caught before).
 - SIEM forwarding to an HTTP collector, and OIDC discovery and key fetches (CI trust rules, SSO), refuse link-local addresses (the cloud metadata service), as webhooks already did.
