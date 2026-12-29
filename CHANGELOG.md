@@ -6,6 +6,7 @@ All notable changes to this deployment stack are documented here. See
 ## [Unreleased]
 
 ### Added
+- `veira attention` lists a Postgres database on another machine reached without TLS (not a compose `postgres`/`db` service or localhost).
 - New installs back up on a schedule: `.env.example` now sets `VEIRA_BACKUP_DIR=/data/backups` (daily, 7 kept). An existing `.env` without it is unchanged; add the line to turn it on.
 - `veira attention` lists VeiraHub reached over plain http to another machine (the vault's hub token would cross the network unencrypted).
 - `veira attention` lists SIEM forwarding over TLS set with `-insecure` (the collector's certificate unchecked: the audit log and its token could be read on the way).
