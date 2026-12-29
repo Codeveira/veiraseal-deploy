@@ -10,6 +10,7 @@ check: ## Validate scripts + docker-compose.yml (no Docker daemon needed to run,
 	./check.sh
 
 init: ## Create the vault (run once; prints the recovery key — save it offline)
+	@if grep -Eq '^VEIRA_ADMIN_PASSWORD=(change-me-before-first-run)?[[:space:]]*$$' .env 2>/dev/null; then echo 'Set VEIRA_ADMIN_PASSWORD in .env first (not empty, not the example'"'"'s).'; exit 1; fi
 	mkdir -p data backup
 	chmod 777 data # image runs as a fixed distroless nonroot UID (65532)
 	docker compose run --rm veira-init
