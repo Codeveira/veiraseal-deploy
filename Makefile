@@ -44,6 +44,12 @@ doctor: ## Offline checks of the running vault: database, key, encryption, disk,
 	@if [ "$$(docker info --format '{{.LoggingDriver}}' 2>/dev/null)" = json-file ] && ! grep -qs '"max-size"' /etc/docker/daemon.json "$${XDG_CONFIG_HOME:-$$HOME/.config}/docker/daemon.json"; then \
 		echo '[WARN] Docker keeps container logs without a size limit: put {"log-opts": {"max-size": "10m", "max-file": "5"}} in /etc/docker/daemon.json and restart Docker'; \
 	fi
+	@# The compose file publishes 8200 on 127.0.0.1 only, so the proxy is
+	@# the one way in; untrusted, it is everyone's address and rate limit.
+	@v=$$(sed -n 's/^VEIRA_TRUST_PROXY=//p' .env 2>/dev/null | tail -n 1 | tr -d '[:space:]"' | tr '[:upper:]' '[:lower:]'); \
+	if grep -qs '127.0.0.1:8200:8200' docker-compose.yml; then case "$$v" in ""|0|false|no|off) \
+		echo '[WARN] VEIRA_TRUST_PROXY is off behind the reverse proxy: everyone shares its address and its login limit; set VEIRA_TRUST_PROXY=1 in .env';; \
+	esac; fi
 	docker compose exec -T veira /veira server doctor
 
 ps: ## Show container + health status
