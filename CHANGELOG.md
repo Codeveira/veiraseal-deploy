@@ -6,6 +6,7 @@ All notable changes to this deployment stack are documented here. See
 ## [Unreleased]
 
 ### Added
+- `veira server doctor` (`make doctor`) warns when a SQLite vault has no scheduled backups (`VEIRA_BACKUP_DIR` empty): losing the database file loses every secret.
 - `veira veirahub connect -token -` reads the enrollment token from stdin (or `VEIRA_HUB_TOKEN`), keeping it out of the process list and shell history.
 - `veira attention` says when LDAP is used without TLS, or with the directory's certificate unchecked.
 - `veira attention` (and the web UI's Needs attention) says when the server runs in dev mode, its master key stored next to the database; `veira server doctor -dev` warns too.
