@@ -6,7 +6,7 @@ All notable changes to this deployment stack are documented here. See
 ## [Unreleased]
 
 ### Added
-- `make doctor` warns when `VEIRA_TRUST_PROXY` is off while the compose file publishes 8200 on 127.0.0.1 only (everyone then shares the proxy's address and login limit), and when Docker keeps container logs without a size limit.
+- `make doctor` warns when `VEIRA_TRUST_PROXY` is off while the compose file publishes 8200 on 127.0.0.1 only (everyone then shares the proxy's address and login limit), when Docker keeps container logs without a size limit, and when `.env` can be read by other users of the host (the README now says `chmod 600 .env`).
 - `veira server doctor` (`make doctor`) warns when a SQLite vault has no scheduled backups (`VEIRA_BACKUP_DIR` empty): losing the database file loses every secret.
 - `veira veirahub connect -token -` reads the enrollment token from stdin (or `VEIRA_HUB_TOKEN`), keeping it out of the process list and shell history.
 - `veira attention` says when LDAP is used without TLS, or with the directory's certificate unchecked.
