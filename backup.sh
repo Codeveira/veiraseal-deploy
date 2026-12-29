@@ -22,7 +22,7 @@ if [ -z "${VEIRA_DEPLOY_LOCKED:-}" ]; then
 fi
 
 stamp="$(date -u +%Y%m%dT%H%M%SZ)"
-mkdir -p backup
+mkdir -p backup && chmod 700 backup   # each file is 0600 already; the folder too
 # A run killed between the snapshot and the move left its snapshot in
 # ./data; it's never a backup (not in ./backup), just a copy of the database
 # lying about. Owned by the vault's UID, so removed from inside a container.
