@@ -181,6 +181,14 @@ The recovery key is also the way back in if the only admin forgets their
 password: `make reset-password ACCOUNT=admin` asks for it and a new
 password, sets it, and ends that account's logins.
 
+To move to a new master key (the key file was copied somewhere it
+shouldn't be, or on a schedule), `make rotate-master-key` backs up, stops
+the vault, re-encrypts everything under a fresh key offline, swaps
+`data/veira.key` (the old one is kept as `data/veira.key.old-<time>` and
+opens nothing any more) and starts it again. It prints a new recovery key:
+the old one stops working too. For a sealer other than the key file, run
+`veira server rotate-master-key` by hand (see the veiraseal README).
+
 ## Updating
 
 ```sh

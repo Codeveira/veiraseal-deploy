@@ -6,6 +6,7 @@ All notable changes to this deployment stack are documented here. See
 ## [Unreleased]
 
 ### Added
+- `make rotate-master-key`: backs up, stops the vault, re-encrypts everything under a fresh master key offline, swaps the key file and starts again, printing the new recovery key (key-file setup).
 - `make doctor` runs `veira server doctor` in the running container.
 
 ### Security

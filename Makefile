@@ -1,7 +1,7 @@
 SHELL := /bin/bash
 .DEFAULT_GOAL := help
 
-.PHONY: help check init reset-password up down restart logs ps build-image backup restore deploy upgrade clean monitoring-up monitoring-down doctor
+.PHONY: help check init reset-password up down restart logs ps build-image backup rotate-master-key restore deploy upgrade clean monitoring-up monitoring-down doctor
 
 help: ## Show this help
 	@grep -E '^[a-zA-Z_-]+:.*## ' $(MAKEFILE_LIST) | sort | awk 'BEGIN{FS=":.*## "}{printf "  %-14s %s\n", $$1, $$2}'
@@ -48,6 +48,22 @@ build-image: ## Build the image from ../veiraseal instead of pulling one
 
 backup: ## Snapshot the vault into ./backup/
 	./backup.sh
+
+# Offline, for the key-file setup this compose file ships: a backup first
+# (it needs the running vault), then the vault stops, every secret is
+# re-encrypted under a fresh master key written to data/veira.key.new,
+# the old key file is kept as data/veira.key.old-<time> (inert from that
+# moment) and the new one takes its place. For other sealers, run
+# `veira server rotate-master-key` by hand (veiraseal README).
+rotate-master-key: ## New master key (key-file setup): backup, stop, re-encrypt offline, swap the key file, start; prints a new recovery key
+	@read -r -p "This stops the vault and moves it to a new master key. Type rotate to go on: " answer; [ "$$answer" = rotate ] || { echo "Not rotated."; exit 1; }
+	./backup.sh
+	docker compose stop veira
+	docker compose run --rm -T --entrypoint /veira veira server rotate-master-key -db /data/veira.db -keyfile /data/veira.key -new-keyfile /data/veira.key.new
+	mv data/veira.key "data/veira.key.old-$$(date -u +%Y%m%dT%H%M%SZ)"
+	mv data/veira.key.new data/veira.key
+	docker compose up -d veira
+	@echo "Done. Save the new recovery key printed above offline; the old key file in data/ no longer opens anything and can be deleted once you've checked the vault unseals."
 
 # The one target meant to be the whole deploy operation, so a human or a
 # CI/CD job never has to assemble the steps themselves: backs up ./data
