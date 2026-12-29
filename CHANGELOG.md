@@ -49,6 +49,7 @@ All notable changes to this deployment stack are documented here. See
 - `veira user breached-passwords [on|off]`: the breached-password check from the CLI, as the other sign-in settings already were.
 
 ### Fixed
+- `GET /v1/audit/export` streams the log a page at a time instead of reading it all into memory first, so a long audit log no longer needs its whole size in RAM. Output is unchanged.
 - `veira run` with a secret over 128 KiB (Seal allows 256 KiB) said only "argument list too long"; it now names the secret and says to read it into a file with `veira get`.
 - `veira set -binary` into an environment with four-eyes approval: once approved, the value was saved as plain text, so `get -binary` and the Kubernetes format treated its base64 as literal text. The change request now keeps the encoding (a database migration adds the column).
 - Once a login lockout has run out, the count of wrong passwords or codes starts over. Before, the first wrong one after it locked the account for another hour, without the lockout being audited or notified again.
