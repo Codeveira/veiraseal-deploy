@@ -10,6 +10,7 @@ All notable changes to this deployment stack are documented here. See
 - `make doctor` runs `veira server doctor` in the running container.
 
 ### Security
+- The per-address limits (logins, unseal, share links, public PKI) count an IPv6 address by its /64, so taking a fresh address of one's /64 for every try no longer gives a fresh allowance; and a limiter full of addresses within its window starts over instead of growing without bound.
 - Webhooks, SIEM forwarding and OIDC fetches also refuse Alibaba Cloud's metadata address, 100.100.100.200 (not link-local, so not caught before).
 - SIEM forwarding to an HTTP collector, and OIDC discovery and key fetches (CI trust rules, SSO), refuse link-local addresses (the cloud metadata service), as webhooks already did.
 - On Postgres, `veira attention` (and the web UI's settings) and `veira server doctor` say when the vault connects as a superuser.
